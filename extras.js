@@ -1,0 +1,38 @@
+/* Надстройка: рейтинг (голоса + покупки), голосование за 1 €, логотипы, карусель, всплывающие окна.
+   ДЕМО: голос списывает виртуальный 1 €. Боевой режим: оплата только через платёжную систему (Stripe Checkout), см. STRIPE-PLAN.md */
+(()=>{
+const B=window.BPE;if(!B)return;const S=B.S(),$=i=>document.getElementById(i);
+S.votes=S.votes||{};S.votelog=S.votelog||[];
+const VOTE_EUR=1,PTS_VOTE=10;
+const votes=id=>S.votes[id]||0,score=id=>votes(id)*PTS_VOTE+B.sold(id)/1;
+const rank=()=>B.PEOPLE.slice().sort((a,b)=>score(b.id)-score(a.id)||(((a.id.charCodeAt(0)*31+a.id.length)%97)-((b.id.charCodeAt(0)*31+b.id.length)%97)));
+B.rank=rank;B.votes=votes;B.score=score;
+/* демо-голоса для витрины */
+if(S.seeded&&!S.votelog.length){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;B.PEOPLE.forEach(p=>{const v=Math.floor(r()*r()*120);if(v){S.votes[p.id]=v;S.votelog.push({id:p.id,ts:Date.now()-3600e3})}});try{B.save()}catch(e){}}
+/* логотип под фото */
+const av0=B.av;B.av=(p,c)=>av0(p,c).replace(/(<div class="av[^"]*">)(.)/,`$1<img class="lg" src="logos/${p.id}.svg" alt="" loading="lazy">$2`);
+/* всплывающие окна */
+const tw=document.createElement('div');tw.id='toasts';tw.setAttribute('aria-live','polite');document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(tw));
+function toast(id,html){const t=document.createElement('div');t.className='toast';t.innerHTML=`<img src="logos/${id}.svg" alt=""><span>${html}</span>`;tw.appendChild(t);while(tw.children.length>3)tw.firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),450)},5200)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#C8102E','#fff','#C8102E','#F3C6CD','#17171B'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:50%;top:45%;background:${c[i%5]};--dx:${(Math.random()-.5)*620}px;--dy:${Math.random()*420-120}px;--r:${Math.random()*720}deg;border:1px solid #c8102e33`;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}}
+function popup(id,title,text){const o=document.createElement('div');o.className='pov';o.innerHTML=`<div class="pbox" role="dialog" aria-modal="true"><img src="logos/${id}.svg" alt=""><h3>${B.esc(title)}</h3><p>${B.esc(text)}</p><button class="btn" style="width:100%">Отлично</button></div>`;o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o);confetti()}
+B.toast=toast;B.popup=popup;
+/* обёртки сделок: всплывающее окно после своей покупки */
+const tr0=B.trade;B.trade=function(side,id,q,o){const x=tr0.apply(this,arguments);if(side==='buy'){const p=B.BY[id];toast(id,`Вы купили ${B.n0(q)} токенов «${B.esc(p.tok)}»`);if(q>=1000)popup(id,'Покупка прошла','Вы купили '+B.n0(q)+' токенов «'+p.tok+'». Он поднялся в рейтинге.')}return x};
+/* голосование */
+function vote(id){const u=B.me();if(!u)return B.openAuth('reg');const cost=VOTE_EUR/B.EUR;if(B.cash()<cost)throw'Недостаточно средств: нужен '+B.money(cost);
+ const us=S.users[S.me];us.cash-=cost;S.votes[id]=votes(id)+1;S.votelog.push({id,ts:Date.now()});/* голос хранится БЕЗ привязки к человеку */
+ B.save();const p=B.BY[id];popup(id,'Ваш голос принят','Вы проголосовали за «'+p.tok+'». Голос анонимный: имя в рейтинге не показывается.')}
+B.vote=vote;
+/* карточка голосования на странице токена */
+function voteCard(){const kv=$('kv'),idm=new URLSearchParams(location.search).get('id')||'tiha';if(!kv||$('vc'))return;const c=document.createElement('div');c.className='votecard';c.id='vc';kv.after(c);
+ const draw=()=>{const rk=rank().findIndex(p=>p.id===idm)+1;c.innerHTML=`<h3>Голос в рейтинге общества: 1 €</h3><div class="sc"><div><small>Голосов</small><b>${B.n0(votes(idm))}</b></div><div><small>Баллов</small><b>${B.n0(score(idm))}</b></div><div><small>Место</small><b>${rk}</b></div></div><button class="btn" id="vbtn">Проголосовать за 1 €</button><div class="err" id="verr"></div><div class="priv">Голоса анонимные: рейтинг хранит только число голосов, без имён и документов. 1 голос = ${PTS_VOTE} баллов, 1 токен = 1 балл. Сейчас это демо: списывается виртуальный 1 €.</div>`;
+  $('vbtn').onclick=()=>{try{vote(idm)}catch(e){$('verr').textContent=String(e)}}};draw();document.addEventListener('bpe',draw);
+ const ph=document.querySelector('.ph');if(ph&&!ph.querySelector('.coin')){const i=document.createElement('img');i.className='coin';i.src=`logos/${idm}.svg`;i.alt='';ph.appendChild(i)}}
+/* карусель рейтинга на главной */
+function ring(){const h=document.querySelector('.hero');if(!h||!$('top3')||$('ring'))return;const s=document.createElement('section');s.className='ringsec';s.id='ring';s.innerHTML='<h2>Колесо рейтинга</h2><p>Десять лидеров по баллам. Наведите курсор, чтобы остановить.</p><div class="ring"><div class="ring-in" id="ringin"></div></div>';h.after(s);
+ const d=()=>{const r=rank().slice(0,10);$('ringin').innerHTML=r.map((p,i)=>`<a href="token.html?id=${p.id}" style="--a:${i*36}deg">${`<img src="logos/${p.id}.svg" alt="">`}${B.esc(p.tok)}<small>${B.n0(score(p.id))} б.</small></a>`).join('')};d();document.addEventListener('bpe',()=>{if(!s.matches(':hover'))d()})}
+/* живая лента (только демо) */
+function live(){if(!S.seeded)return;const go=()=>{const r=rank().slice(0,30),p=r[Math.floor(Math.random()*r.length)];toast(p.id,Math.random()<.5?`Участник проголосовал за «${B.esc(p.tok)}»`:`Участник купил ${B.n0(20+Math.random()*900)} токенов «${B.esc(p.tok)}»`);setTimeout(go,7000+Math.random()*6000)};setTimeout(go,4000)}
+document.addEventListener('DOMContentLoaded',()=>{ring();voteCard();live()});
+})();

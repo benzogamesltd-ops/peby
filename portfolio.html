@@ -3,11 +3,11 @@
 <meta name="theme-color" content="#C8102E"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="/bpe.css"><title>Портфель — Политическая биржа Беларуси</title></head><body>
+<link rel="stylesheet" href="/bpe.css"><link rel="stylesheet" href="/extras.css"><title>Портфель — Политическая биржа Беларуси</title></head><body>
 <div class="orn"></div><header class="top" id="hdr"></header>
 <main class="wrap" style="padding-top:34px;padding-bottom:50px"><div id="out"></div></main>
 <footer class="ft"><div class="wrap"><p>Демо с виртуальной валютой. Данные хранятся только в вашем браузере.</p></div></footer>
-<script src="/config.js"></script><script src="/data/people.js"></script><script src="/core.js"></script>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
 <script>
 BPE.header('p');const o=document.getElementById('out');
 function draw(){const u=BPE.me();if(!u){o.innerHTML='<h1 style="font-size:36px">Портфель</h1><p class="lead">Войдите или зарегистрируйтесь, чтобы получить $1 000 демо-денег и начать торговать.</p><button class="btn" id="r">Регистрация</button> <button class="btn o" id="l">Вход</button>';o.querySelector('#r').onclick=()=>BPE.openAuth('reg');o.querySelector('#l').onclick=()=>BPE.openAuth('in');return}
