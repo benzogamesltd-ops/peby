@@ -24,7 +24,7 @@
 BPE.header('m');
 const GN={dem:'Демократические силы',cab:'Кабинет и Офис',pub:'Общество',mem:'Мемориал'};
 const id=new URLSearchParams(location.search).get('id')||'tiha',p=BPE.BY[id]||BPE.BY.tiha,ID=p.id,$=i=>document.getElementById(i);
-document.title=p.tok+' ('+p.t+') — Политическая биржа Беларуси';
+document.title=p.tok+' — Политическая биржа Беларуси';
 const ITEMS=[
 ['m1','Усы классические',1,50,63,'<path d="M-14 0C-10-6-3-5 0-1C3-5 10-6 14 0C9 3 4 2 0 3C-4 2-9 3-14 0Z" fill="#2b1d14"/>'],
 ['m2','Усы «руль»',1,50,63,'<path d="M-18 4C-18-2-12-3-8-1C-4-4 4-4 8-1C12-3 18-2 18 4C16 0 12 1 8 2C4 0-4 0-8 2C-12 1-16 0-18 4Z" fill="#2b1d14"/>'],
@@ -53,7 +53,7 @@ const ITEMS=[
 ['cr','Корона',10,50,16,'<path d="M-16 4L-18-12L-8-4L0-14L8-4L18-12L16 4Z" fill="#e9c77b" stroke="#a8802a"/>']];
 let rng='all',tab='buy',sel=null;
 const D=()=>{const S=BPE.S(),u=S.me||'_';S.dress[u]=S.dress[u]||{};return S.dress[u][ID]=S.dress[u][ID]||[]};
-function head(){$('avBig').innerHTML=BPE.av(p,'big');$('tok').textContent=p.tok+(p.dead?' †':'');$('real').innerHTML=BPE.esc(p.real)+' · <span class="tk">'+p.t+'</span>';
+function head(){$('avBig').innerHTML=BPE.av(p,'big');$('tok').textContent=p.tok+(p.dead?' †':'');$('real').textContent=p.real;
  $('bd').innerHTML=`<span class="bdg r">${GN[p.grp]}</span>`+(p.dead?'<span class="bdg">Мемориальный токен</span>':'');
  const bi=(p.role?`<p translate="no" style="margin:0 0 8px"><b>${BPE.esc(p.role)}</b></p>`:'')+(p.bio?`<p translate="no" style="margin:0 0 8px">${BPE.esc(p.bio)}</p>`:'');
  $('about').innerHTML=bi+(p.src?`<p><a href="${p.src}" target="_blank" rel="noopener" style="color:#C8102E;text-decoration:underline">Источник</a></p>`:'<p class="mut">Источник уточняется — сведения требуют проверки.</p>')+(p.photoSrc?`<p class="mut" style="font-size:13px">Фото: <a href="${p.photoSrc}" target="_blank" rel="noopener" style="text-decoration:underline">источник и лицензия</a></p>`:'')}

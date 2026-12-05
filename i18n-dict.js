@@ -417,12 +417,12 @@ window.BPE_DICT=[
 "So funktioniert es"
 ],
 [
-"Каждый токен — это политик или деятель, под смешным названием.",
-"Кожен токен це політик або діяч із жартівливою назвою.",
-"Кожны токен гэта палітык або дзеяч са жартаўлівай назвай.",
-"Każdy token to polityk lub działacz pod zabawną nazwą.",
-"Each token is a politician or public figure under a funny name.",
-"Jeder Token steht für einen Politiker oder Aktiven unter einem lustigen Namen."
+"Каждый токен — это политик или деятель, под короткой аббревиатурой.",
+"Кожен токен це політик або діяч під короткою абревіатурою.",
+"Кожны токен гэта палітык або дзеяч пад кароткай абрэвіятурай.",
+"Każdy token to polityk lub działacz pod krótkim skrótem.",
+"Each token is a politician or public figure under a short abbreviation.",
+"Jeder Token steht für einen Politiker oder Aktiven unter einer kurzen Abkürzung."
 ],
 [
 "Законы и инициативы оппозиции",
@@ -551,14 +551,6 @@ window.BPE_DICT=[
 "Osoby pokazano na podstawie otwartych źródeł w celach informacyjnych. Nie uczestniczą w projekcie i nie wyrazili na to zgody. Aby poprawić lub usunąć kartę, napisz na adres z",
 "People are shown from open sources for information only. They do not take part in the project and did not consent to it. To correct or remove a card, write to the address in",
 "Personen werden nach offenen Quellen zur Information gezeigt. Sie nehmen nicht am Projekt teil und haben nicht zugestimmt. Zum Korrigieren oder Entfernen einer Karte schreibe an die Adresse in"
-],
-[
-"Названия токенов — юмор и не оценка человека.",
-"Назви токенів це гумор, а не оцінка людини.",
-"Назвы токенаў гэта гумар, а не ацэнка чалавека.",
-"Nazwy tokenów to humor, a nie ocena człowieka.",
-"Token names are humour, not an assessment of a person.",
-"Token-Namen sind Humor und keine Bewertung einer Person."
 ],
 [
 "Условия",
