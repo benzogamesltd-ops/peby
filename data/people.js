@@ -13,7 +13,7 @@ window.BPE_PEOPLE=[
 {
 "id": "ryzhik",
 "t": "RYZHIK",
-"tok": "Рыжик",
+"tok": "Депутат",
 "real": "Алиса Рыжиченко",
 "grp": "cab",
 "dead": 0,
