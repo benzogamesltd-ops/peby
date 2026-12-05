@@ -14,7 +14,7 @@ if(S.seeded&&!S.votelog.length){let x=7;const r=()=>(x=(x*16807)%2147483647)/214
 /* 3D-монета: две грани и толщина из слоёв */
 const coin3d=(id,s,t)=>{let e='';for(let z=-5;z<=5;z++)e+=`<i class="e" style="--z:${z}px"></i>`;return `<div class="c3 ${(window.BPE_COIN||{})[id]||''}" style="--s:${s}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/${id}.svg" alt=""></span></div>`};B.coin3d=coin3d;
 /* логотип под фото */
-const av0=B.av;B.av=(p,c)=>av0(p,c).replace(/(<div class="av[^"]*">)(.)/,`$1<img class="lg" src="logos/${p.id}.svg" alt="" loading="lazy">$2`);
+const av0=B.av;B.avPhoto=av0;B.av=(p,c)=>av0(p,c).replace(/(<div class="av[^"]*">)(.)/,`$1<img class="lg" src="logos/${p.id}.svg" alt="" loading="lazy">$2`);
 /* всплывающие окна */
 const tw=document.createElement('div');tw.id='toasts';tw.setAttribute('aria-live','polite');document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(tw));
 function toast(id,html){const t=document.createElement('div');t.className='toast';t.innerHTML=`<img src="logos/${id}.svg" alt=""><span>${html}</span>`;tw.appendChild(t);while(tw.children.length>3)tw.firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),450)},5200)}
