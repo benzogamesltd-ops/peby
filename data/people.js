@@ -64,8 +64,8 @@ window.BPE_PEOPLE=[
  },
  {
   "id": "bobr",
-  "t": "BABA",
-  "tok": "BABA",
+  "t": "VIBA",
+  "tok": "VIBA",
   "real": "Виктор Бабарико",
   "grp": "pub",
   "dead": 0,

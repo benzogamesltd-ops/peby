@@ -5,7 +5,9 @@ const B=window.BPE;if(!B)return;const S=B.S(),$=i=>document.getElementById(i);
 S.votes=S.votes||{};S.votelog=S.votelog||[];
 const VOTE_EUR=1;
 const votes=id=>S.votes[id]||0,score=id=>B.sold(id);
-const rank=()=>B.PEOPLE.slice().sort((a,b)=>score(b.id)-score(a.id)||(((a.id.charCodeAt(0)*31+a.id.length)%97)-((b.id.charCodeAt(0)*31+b.id.length)%97)));
+const TOP=['tiha','latka','ryzhik','tapok'],LAST=['amelchanka'];
+const grpOf=p=>LAST.includes(p.id)?3:TOP.includes(p.id)?0:p.photo?1:2;
+const rank=()=>B.PEOPLE.slice().sort((a,b)=>{const ga=grpOf(a),gb=grpOf(b);if(ga!==gb)return ga-gb;if(ga===0)return TOP.indexOf(a.id)-TOP.indexOf(b.id);return score(b.id)-score(a.id)||(((a.id.charCodeAt(0)*31+a.id.length)%97)-((b.id.charCodeAt(0)*31+b.id.length)%97))});
 B.rank=rank;B.votes=votes;B.score=score;
 /* демо-голоса для витрины */
 if(S.seeded&&!S.votelog.length){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;B.PEOPLE.forEach(p=>{const v=Math.floor(r()*r()*120);if(v){S.votes[p.id]=v;S.votelog.push({id:p.id,ts:Date.now()-3600e3})}});try{B.save()}catch(e){}}
@@ -28,7 +30,7 @@ function vote(id){const u=B.me();if(!u)return B.openAuth('reg');const cost=VOTE_
 B.vote=vote;
 /* карточка голосования на странице токена */
 function voteCard(){const kv=$('kv'),idm=new URLSearchParams(location.search).get('id')||'tiha';if(!kv||$('vc'))return;const c=document.createElement('div');c.className='votecard';c.id='vc';kv.after(c);
- const draw=()=>{const rk=rank().findIndex(p=>p.id===idm)+1;c.innerHTML=`<h3>Голос за человека: 1 €</h3><div class="sc"><div><small>Голосов</small><b>${B.n0(votes(idm))}</b></div><div><small>Куплено токенов</small><b>${B.n0(score(idm))}</b></div><div><small>Место в рейтинге</small><b>${rk}</b></div></div><button class="btn" id="vbtn">Проголосовать за 1 €</button><div class="err" id="verr"></div><div class="priv">Место в рейтинге зависит только от числа купленных токенов. Голоса считаются отдельно и анонимно: хранится только их число, без имён и документов. Сейчас это демо: списывается виртуальный 1 €.</div>`;
+ const draw=()=>{const rk=rank().findIndex(p=>p.id===idm)+1;c.innerHTML=`<h3>Голос за человека: 1 €</h3><div class="sc"><div><small>Голосов</small><b>${B.n0(votes(idm))}</b></div><div><small>Куплено токенов</small><b>${B.n0(score(idm))}</b></div><div><small>Место в рейтинге</small><b>${rk}</b></div></div><button class="btn" id="vbtn">Проголосовать за 1 €</button><div class="err" id="verr"></div><div class="priv">Первые места закреплены за лидерами: Тихановская, Латушко, Рыжиченко, Тихановский; затем идут токены с фото.<br>Место в рейтинге зависит только от числа купленных токенов. Голоса считаются отдельно и анонимно: хранится только их число, без имён и документов. Сейчас это демо: списывается виртуальный 1 €.</div>`;
   $('vbtn').onclick=()=>{try{vote(idm)}catch(e){$('verr').textContent=String(e)}}};draw();document.addEventListener('bpe',draw);
  const ph=document.querySelector('.ph');if(ph&&!ph.querySelector('.coin')){const i=document.createElement('div');i.className='coin';i.innerHTML=coin3d(idm,84,8);ph.appendChild(i)}}
 /* карусель рейтинга на главной */
