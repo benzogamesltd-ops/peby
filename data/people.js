@@ -449,7 +449,7 @@ window.BPE_PEOPLE=[
 {
 "id": "bypol",
 "t": "BYPOL",
-"tok": "Бабёр-Ветеран",
+"tok": "Барбарис",
 "real": "Вадим Прокопьев",
 "grp": "dem",
 "dead": 0,
