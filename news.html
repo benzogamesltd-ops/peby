@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#C8102E"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap&subset=cyrillic" rel="stylesheet">
+<script src="/i18n-dict.js"></script><script src="/i18n.js"></script><link rel="stylesheet" href="/bpe.css"><link rel="stylesheet" href="/extras.css"><title>Новости — Политическая биржа Беларуси</title>
+<style>.nw{display:grid;gap:14px}.ni{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}.ni time{color:var(--mut);font-weight:800;font-size:13px}.ni h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:19px;margin:6px 0 8px;line-height:1.3}.ni p{margin:0 0 10px;line-height:1.6}.ni .s{font-size:14px}.ni .s a{color:var(--dn);text-decoration:underline;font-weight:700}</style></head><body>
+<div class="orn"></div><header class="top" id="hdr"></header>
+<main class="wrap" style="padding-top:34px;padding-bottom:60px;max-width:860px"><h1 style="font-size:clamp(30px,5vw,54px)">Новости</h1>
+<p class="lead">Одна новость в день: короткое изложение своими словами и ссылка на источник.</p>
+<div class="nw" id="nw" translate="no"></div></main>
+<footer class="ft"><div class="wrap"><p>Новости даны для информации, полный текст смотрите по ссылке на источник. <a href="legal.html" style="text-decoration:underline">Юридические аспекты</a></p></div></footer>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/coins.js"></script><script src="/data/news.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
+<script>BPE.header('n');
+const L=window.BPE_LANG||'ru',SRC={ru:'Источник',uk:'Джерело',be:'Крыніца',pl:'Źródło',en:'Source',de:'Quelle'};
+const BEM='студзеня лютага сакавіка красавіка траўня чэрвеня ліпеня жніўня верасня кастрычніка лістапада снежня'.split(' '),fd=d=>{const[y,m,dd]=d.split('-').map(Number);return L==='be'?dd+' '+BEM[m-1]+' '+y:new Date(d+'T12:00:00').toLocaleDateString(window.BPE_LOC||'ru-RU',{day:'numeric',month:'long',year:'numeric'})};
+const today=new Date().toISOString().slice(0,10);
+document.getElementById('nw').innerHTML=(window.BPE_NEWS||[]).filter(n=>n.d<=today).sort((a,b)=>b.d.localeCompare(a.d)).map(n=>`<article class="ni"><time datetime="${n.d}">${fd(n.d)}</time><h2>${BPE.esc(n.t[L]||n.t.ru)}</h2><p>${BPE.esc(n.b[L]||n.b.ru)}</p><p class="s">${SRC[L]||SRC.ru}: <a href="${BPE.esc(n.u)}" target="_blank" rel="noopener">${BPE.esc(n.src)}</a></p></article>`).join('');
+</script></body></html>
