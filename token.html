@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#C8102E"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="/bpe.css"><link rel="stylesheet" href="/extras.css"><title>Токен — Политическая биржа Беларуси</title></head><body>
+<script src="/i18n-dict.js"></script><script src="/i18n.js"></script><link rel="stylesheet" href="/bpe.css"><link rel="stylesheet" href="/extras.css"><title>Токен — Политическая биржа Беларуси</title></head><body>
 <div class="orn"></div><header class="top" id="hdr"></header>
 <main class="wrap"><div class="tp"><div>
  <div class="ph"><div id="avBig"></div><div><div id="bd"></div><h1 id="tok"></h1><div class="real" id="real"></div></div></div>
@@ -55,7 +55,7 @@ let rng='all',tab='buy',sel=null;
 const D=()=>{const S=BPE.S(),u=S.me||'_';S.dress[u]=S.dress[u]||{};return S.dress[u][ID]=S.dress[u][ID]||[]};
 function head(){$('avBig').innerHTML=BPE.av(p,'big');$('tok').textContent=p.tok+(p.dead?' †':'');$('real').innerHTML=BPE.esc(p.real)+' · <span class="tk">'+p.t+'</span>';
  $('bd').innerHTML=`<span class="bdg r">${GN[p.grp]}</span>`+(p.dead?'<span class="bdg">Мемориальный токен</span>':'');
- const bi=(p.role?`<p style="margin:0 0 8px"><b>${BPE.esc(p.role)}</b></p>`:'')+(p.bio?`<p style="margin:0 0 8px">${BPE.esc(p.bio)}</p>`:'');
+ const bi=(p.role?`<p translate="no" style="margin:0 0 8px"><b>${BPE.esc(p.role)}</b></p>`:'')+(p.bio?`<p translate="no" style="margin:0 0 8px">${BPE.esc(p.bio)}</p>`:'');
  $('about').innerHTML=bi+(p.src?`<p><a href="${p.src}" target="_blank" rel="noopener" style="color:#C8102E;text-decoration:underline">Источник</a></p>`:'<p class="mut">Источник уточняется — сведения требуют проверки.</p>')+(p.photoSrc?`<p class="mut" style="font-size:13px">Фото: <a href="${p.photoSrc}" target="_blank" rel="noopener" style="text-decoration:underline">источник и лицензия</a></p>`:'')}
 function stats(){const s=BPE.sold(ID),rk=BPE.rank().findIndex(x=>x.id===ID)+1;$('price').textContent=BPE.money(BPE.price(ID));$('pchg').innerHTML=BPE.chg(BPE.change(ID))+' <span class="mut">за 24 часа</span>';
  $('kv').innerHTML=`<div><small>Место в рейтинге</small><b>${rk} из ${BPE.PEOPLE.length}</b></div><div><small>Куплено</small><b>${BPE.n0(s)}</b></div><div><small>Осталось</small><b>${BPE.n0(BPE.left(ID))}</b></div><div><small>У вас</small><b>${BPE.n0(BPE.hold(ID))}</b></div>`;BPE.chart($('ch'),ID,rng)}
@@ -81,7 +81,7 @@ $('items').onclick=e=>{const b=e.target.closest('.it');if(!b||b.disabled)return;
 ['cx','cy','cs'].forEach(i=>$(i).oninput=()=>{const d=D().find(x=>x.id===sel);if(!d)return;d.x=+$('cx').value;d.y=+$('cy').value;d.s=+$('cs').value;pic()});
 ['cx','cy','cs'].forEach(i=>$(i).onchange=()=>BPE.save());
 $('rm').onclick=()=>{const d=D(),k=d.findIndex(x=>x.id===sel);if(k>=0)d.splice(k,1);sel=null;BPE.save()};$('clr').onclick=()=>{D().length=0;sel=null;BPE.save()};
-function feed(){const t=BPE.S().trades.filter(x=>x.id===ID).slice(-8).reverse();$('feed').innerHTML=t.length?t.map(x=>`<div><span>${x.side==='buy'?'<b class="up">Покупка</b>':'<b class="dn">Продажа</b>'} ${BPE.n0(x.q)} токенов</span><span>${BPE.money(x.usd)} <span class="mut">${new Date(x.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></span></div>`).join(''):'<div class="mut">Сделок пока нет. Станьте первым.</div>'}
+function feed(){const t=BPE.S().trades.filter(x=>x.id===ID).slice(-8).reverse();$('feed').innerHTML=t.length?t.map(x=>`<div><span>${x.side==='buy'?'<b class="up">Покупка</b>':'<b class="dn">Продажа</b>'} ${BPE.n0(x.q)} токенов</span><span>${BPE.money(x.usd)} <span class="mut">${new Date(x.ts).toLocaleString((window.BPE_LOC||'ru-RU'),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></span></div>`).join(''):'<div class="mut">Сделок пока нет. Станьте первым.</div>'}
 function all(){stats();ticket();items();pic();feed()}
 head();all();document.addEventListener('bpe',()=>{if(document.activeElement&&document.activeElement.id==='qv')return;all()});
 </script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>

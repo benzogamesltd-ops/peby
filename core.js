@@ -6,9 +6,9 @@ const PEOPLE=window.BPE_PEOPLE||[],BY={};PEOPLE.forEach(p=>BY[p.id]=p);
 let S={users:{},me:null,sold:{},hist:{},hold:{},cost:{},trades:[],plans:[],dress:{},cur:'usd',seeded:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}document.dispatchEvent(new Event('bpe'))};
-const n0=x=>Math.round(x).toLocaleString('ru-RU');
-const usd=x=>'$'+x.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
-const money=x=>S.cur==='eur'?'€'+(x*EUR).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):usd(x);
+const n0=x=>Math.round(x).toLocaleString((window.BPE_LOC||'ru-RU'));
+const usd=x=>'$'+x.toLocaleString((window.BPE_LOC||'ru-RU'),{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=x=>S.cur==='eur'?'€'+(x*EUR).toLocaleString((window.BPE_LOC||'ru-RU'),{minimumFractionDigits:2,maximumFractionDigits:2}):usd(x);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sold=id=>S.sold[id]||0,left=id=>SUPPLY-sold(id),price=(id,s)=>1+(s==null?sold(id):s)/K;
 const me=()=>S.users[S.me]||null,cash=()=>me()?me().cash:0;
@@ -42,7 +42,7 @@ function chart(el,id,range){const now=Date.now(),h=S.hist[id]||[];const span=ran
  const X=t=>pl+(t-t0)/span*(W-pl-8),Y=v=>10+(1-(v-mn)/(mx-mn))*(H-pb-10);let d='';pts.forEach((p,i)=>{d+=(i?`L${X(p[0]).toFixed(1)},${Y(pts[i-1][1]).toFixed(1)}L`:'M')+`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`});
  const grid=[0,.25,.5,.75,1].map(f=>{const v=mn+(mx-mn)*f,y=Y(v);return `<line x1="${pl}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#EADFE0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#6B6670">${v.toFixed(3)}</text>`}).join('');
  const lastX=X(now),lastY=Y(price(id));
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="График цены токена">${grid}<path d="${d}L${lastX},${H-pb}L${X(t0)},${H-pb}Z" fill="#C8102E14"/><path d="${d}" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${lastX}" cy="${lastY}" r="5" fill="#C8102E"/><text x="${pl}" y="${H-4}" font-size="11" fill="#6B6670">${new Date(t0).toLocaleDateString('ru-RU')}</text><text x="${W-8}" y="${H-4}" text-anchor="end" font-size="11" fill="#6B6670">сейчас</text></svg>`}
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="График цены токена">${grid}<path d="${d}L${lastX},${H-pb}L${X(t0)},${H-pb}Z" fill="#C8102E14"/><path d="${d}" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${lastX}" cy="${lastY}" r="5" fill="#C8102E"/><text x="${pl}" y="${H-4}" font-size="11" fill="#6B6670">${new Date(t0).toLocaleDateString((window.BPE_LOC||'ru-RU'))}</text><text x="${W-8}" y="${H-4}" text-anchor="end" font-size="11" fill="#6B6670">сейчас</text></svg>`}
 /* демо-данные (?demo=1) */
 function seed(){if(S.seeded)return;let a=42;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const now=Date.now();
  PEOPLE.forEach((p,i)=>{const pop=Math.pow(rnd(),2.2)*(p.dead?.6:1);const nT=3+Math.floor(pop*40);let s=0,ts=now-30*DAY;for(let k=0;k<nT;k++){ts+=rnd()*(30*DAY/nT);const q=Math.floor(500+rnd()*pop*60000);const sell=rnd()<.3&&s>q;s=sell?s-q:s+q;(S.hist[p.id]=S.hist[p.id]||[]).push([ts,price(p.id,s)])}S.sold[p.id]=s});S.seeded=true;save()}
