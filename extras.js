@@ -10,13 +10,13 @@ B.rank=rank;B.votes=votes;B.score=score;
 /* демо-голоса для витрины */
 if(S.seeded&&!S.votelog.length){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;B.PEOPLE.forEach(p=>{const v=Math.floor(r()*r()*120);if(v){S.votes[p.id]=v;S.votelog.push({id:p.id,ts:Date.now()-3600e3})}});try{B.save()}catch(e){}}
 /* 3D-монета: две грани и толщина из слоёв */
-const coin3d=(id,s,t)=>{let e='';for(let z=-5;z<=5;z++)e+=`<i class="e" style="--z:${z}px"></i>`;return `<div class="c3" style="--s:${s}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/${id}.svg" alt=""></span></div>`};B.coin3d=coin3d;
+const coin3d=(id,s,t)=>{let e='';for(let z=-5;z<=5;z++)e+=`<i class="e" style="--z:${z}px"></i>`;return `<div class="c3 ${(window.BPE_COIN||{})[id]||''}" style="--s:${s}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/${id}.svg" alt=""></span></div>`};B.coin3d=coin3d;
 /* логотип под фото */
 const av0=B.av;B.av=(p,c)=>av0(p,c).replace(/(<div class="av[^"]*">)(.)/,`$1<img class="lg" src="logos/${p.id}.svg" alt="" loading="lazy">$2`);
 /* всплывающие окна */
 const tw=document.createElement('div');tw.id='toasts';tw.setAttribute('aria-live','polite');document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(tw));
 function toast(id,html){const t=document.createElement('div');t.className='toast';t.innerHTML=`<img src="logos/${id}.svg" alt=""><span>${html}</span>`;tw.appendChild(t);while(tw.children.length>3)tw.firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),450)},5200)}
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#C8102E','#fff','#C8102E','#F3C6CD','#17171B'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:50%;top:45%;background:${c[i%5]};--dx:${(Math.random()-.5)*620}px;--dy:${Math.random()*420-120}px;--r:${Math.random()*720}deg;border:1px solid #c8102e33`;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#C8102E','#fff','#C8102E','#F3C6CD','#7A0F24'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:50%;top:45%;background:${c[i%5]};--dx:${(Math.random()-.5)*620}px;--dy:${Math.random()*420-120}px;--r:${Math.random()*720}deg;border:1px solid #c8102e33`;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}}
 function popup(id,title,text){const o=document.createElement('div');o.className='pov';o.innerHTML=`<div class="pbox" role="dialog" aria-modal="true"><div class="pc">${coin3d(id,110,4)}</div><h3>${B.esc(title)}</h3><p>${B.esc(text)}</p><button class="btn" style="width:100%">Отлично</button></div>`;o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o);confetti()}
 B.toast=toast;B.popup=popup;
 /* обёртки сделок: всплывающее окно после своей покупки */

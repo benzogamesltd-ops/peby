@@ -11,7 +11,7 @@
 <div class="cards" id="list" style="grid-template-columns:repeat(2,1fr)"></div>
 <p class="note" style="margin-top:20px">Законопроекты взяты из каталога «Новая Беларусь» (tsikhanouskaya.org). Инициативы составлены по открытым публикациям, формулировки упрощены, смотрите первоисточник. Это демо-опрос: голоса хранятся только в вашем браузере и не являются официальным голосованием или репрезентативным опросом.</p></main>
 <footer class="ft"><div class="wrap"><p>Демо с виртуальной валютой.</p></div></footer>
-<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/bills.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/bills.js"></script><script src="/data/coins.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
 <script>
 BPE.header('v');
 const INI=[
@@ -23,7 +23,7 @@ const INI=[
 const items=[...BPE_BILLS.map(b=>({id:b.id,k:'bill',date:b.date,title:b.titleRu,desc:b.descRu,url:b.url})),...INI.map(i=>({...i,k:'ini'}))];
 const KEY='bpe_votes_v4';let f='all';const rd=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 const who=()=>BPE.S().me||'';
-function bar(y,a,n){const t=y+a+n||1;return `<div class="vbar"><span style="width:${y/t*100}%;background:#0C8A5B"></span><span style="width:${a/t*100}%;background:#C9BFC0"></span><span style="width:${n/t*100}%;background:#C8102E"></span></div>`}
+function bar(y,a,n){const t=y+a+n||1;return `<div class="vbar"><span style="width:${y/t*100}%;background:#2457C5"></span><span style="width:${a/t*100}%;background:#C9BFC0"></span><span style="width:${n/t*100}%;background:#C8102E"></span></div>`}
 function draw(){const d=rd(),me=who();let Y=0,N=0,A=0;items.forEach(i=>{const v=d[i.id]||{};Y+=v.yes||0;N+=v.no||0;A+=v.abs||0});
  document.getElementById('sum').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="font-size:18px">Все голоса вместе</h3><b>${Y+N+A} голосов</b></div>${bar(Y,A,N)}<div class="vm"><span>Да ${Y}</span><span>Воздержались ${A}</span><span>Нет ${N}</span></div>`;
  document.getElementById('list').innerHTML=items.filter(i=>f==='all'||i.k===f).map(i=>{const v=d[i.id]||{y:0},mine=(v.by||{})[me],y=v.yes||0,n=v.no||0,a=v.abs||0;return `<article class="bill"><span class="tag">${i.id} · ${i.date} · ${i.k==='bill'?'Законопроект':'Инициатива'}</span><h3>${BPE.esc(i.title)}</h3><p>${BPE.esc(i.desc)}</p><div class="vb">${[['yes','Да'],['abs','Воздержался'],['no','Нет']].map(c=>`<button data-id="${i.id}" data-c="${c[0]}" class="${mine===c[0]?'sel':''}" ${mine?'disabled':''}>${c[1]}</button>`).join('')}</div>${bar(y,a,n)}<div class="vm"><span>Да ${y}</span><span>Возд. ${a}</span><span>Нет ${n}</span></div><p style="margin:12px 0 0"><a href="${i.url}" target="_blank" rel="noopener" style="color:#C8102E;text-decoration:underline;font-weight:700">Первоисточник</a></p></article>`}).join('')}

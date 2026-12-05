@@ -1,5 +1,5 @@
 /* Политическая биржа Беларуси: бело-красно-белый дизайн */
-:root{--red:#C8102E;--red-d:#9E0C24;--ink:#17171B;--mut:#6B6670;--line:#EADFE0;--soft:#FBF5F5;--up:#0C8A5B;--dn:#B4162F;--w:#fff;--r:14px}
+:root{--red:#C8102E;--red-d:#9E0C24;--ink:#2A1D21;--bord:#7A0F24;--mut:#6B6670;--line:#EADFE0;--soft:#FBF5F5;--up:#2457C5;--dn:#C8102E;--w:#fff;--r:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Manrope,"Segoe UI",system-ui,-apple-system,sans-serif}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit}
@@ -17,9 +17,9 @@ header.top{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:12px;padding:11px 20px;font-weight:800;cursor:pointer;transition:transform .12s,background .12s}
 .btn:hover{background:var(--red-d);border-color:var(--red-d)}.btn:active{transform:translateY(1px)}
 .btn.o{background:#fff;color:var(--red)}.btn.o:hover{background:var(--soft)}
-.btn.k{background:var(--ink);border-color:var(--ink)}.btn.k:hover{background:#000}
+.btn.k{background:var(--bord);border-color:var(--bord)}.btn.k:hover{background:#5C0A1A}
 .btn.sm{padding:7px 13px;border-radius:10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
-.tape{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;font-size:13px}
+.tape{background:var(--bord);color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;font-size:13px}
 .tape div{display:inline-block;padding:9px 0;animation:tape 120s linear infinite}
 .tape span{margin:0 22px}.tape b{font-family:Unbounded,sans-serif;font-weight:500;margin-right:6px}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -68,7 +68,7 @@ footer.ft{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);
 .ph h1{font-size:clamp(30px,5vw,52px);font-weight:800}.ph .real{color:var(--mut);font-weight:700;margin-top:6px}
 .bdg{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800;margin:0 6px 8px 0}.bdg.r{background:var(--red);border-color:var(--red);color:#fff}
 .price{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);margin:22px 0 4px}
-.rg{display:flex;gap:6px;margin:10px 0}.rg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font-weight:800;cursor:pointer}.rg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rg{display:flex;gap:6px;margin:10px 0}.rg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font-weight:800;cursor:pointer}.rg button.on{background:var(--bord);color:#fff;border-color:var(--bord)}
 .chart{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:8px}
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.kv div{background:var(--soft);border-radius:12px;padding:12px}.kv small{display:block;color:var(--mut)}.kv b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px}
 .tix{position:sticky;top:84px;border:1px solid var(--line);border-radius:18px;padding:18px;background:#fff;box-shadow:0 14px 40px #c8102e12}
