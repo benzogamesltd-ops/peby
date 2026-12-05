@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#C8102E"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/bpe.css"><title>Голосование — Политическая биржа Беларуси</title></head><body>
+<div class="orn"></div><header class="top" id="hdr"></header>
+<main class="wrap" style="padding-top:34px;padding-bottom:50px"><h1 style="font-size:clamp(30px,5vw,54px)">Голосование за законы и инициативы оппозиции</h1>
+<p class="lead">Выберите «Да», «Воздержался» или «Нет». Один голос по каждому пункту, голосовать могут зарегистрированные участники.</p>
+<div class="card" id="sum" style="margin-bottom:16px"></div><div class="fl" id="fl" style="margin-bottom:16px"><button data-f="all" class="on">Все</button><button data-f="bill">Законопроекты</button><button data-f="ini">Инициативы</button></div>
+<div class="cards" id="list" style="grid-template-columns:repeat(2,1fr)"></div>
+<p class="note" style="margin-top:20px">Законопроекты взяты из каталога «Новая Беларусь» (tsikhanouskaya.org). Инициативы составлены по открытым публикациям, формулировки упрощены, смотрите первоисточник. Это демо-опрос: голоса хранятся только в вашем браузере и не являются официальным голосованием или репрезентативным опросом.</p></main>
+<footer class="ft"><div class="wrap"><p>Демо с виртуальной валютой.</p></div></footer>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/bills.js"></script><script src="/core.js"></script>
+<script>
+BPE.header('v');
+const INI=[
+{id:'BPE-I01',date:'2026',title:'Освобождение политзаключённых как главный приоритет',desc:'Сделать освобождение максимального числа политзаключённых центральной целью политики демократических сил на ближайший период.',url:'https://www.currenttime.tv/a/siarhei-tsikhanouski-o-novyh-proektah-i-politicheskom-stanovlenii/33499909.html'},
+{id:'BPE-I02',date:'27.05.2026',title:'Миссии демократических сил Беларуси за рубежом',desc:'Расширять сеть представительств (Брюссель, Прага, Киев и др.) для работы с правительствами и парламентами стран-партнёров.',url:'https://www.eurointegration.com.ua/rus/news/2026/05/27/7238400/'},
+{id:'BPE-I03',date:'2022–2026',title:'План «Перамога»',desc:'Поддерживаете ли вы подготовку и реализацию плана «Перамога», разработанного Объединённым переходным кабинетом для смены власти демократическим путём.',url:'https://news.zerkalo.io/economics/23248.html'},
+{id:'BPE-I04',date:'2022–2026',title:'Международное признание Объединённого переходного кабинета',desc:'Добиваться международного признания кабинета и финансовой поддержки Беларуси в переходный период.',url:'https://news.zerkalo.io/economics/23248.html'},
+{id:'BPE-I05',date:'11–17.05.2026',title:'Выборы в Координационный совет',desc:'Поддерживаете ли вы проведение выборов в Координационный совет как способ легитимации представительства демократических сил.',url:'https://news.zerkalo.io/economics/121955.html'}];
+const items=[...BPE_BILLS.map(b=>({id:b.id,k:'bill',date:b.date,title:b.titleRu,desc:b.descRu,url:b.url})),...INI.map(i=>({...i,k:'ini'}))];
+const KEY='bpe_votes_v4';let f='all';const rd=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+const who=()=>BPE.S().me||'';
+function bar(y,a,n){const t=y+a+n||1;return `<div class="vbar"><span style="width:${y/t*100}%;background:#0C8A5B"></span><span style="width:${a/t*100}%;background:#C9BFC0"></span><span style="width:${n/t*100}%;background:#C8102E"></span></div>`}
+function draw(){const d=rd(),me=who();let Y=0,N=0,A=0;items.forEach(i=>{const v=d[i.id]||{};Y+=v.yes||0;N+=v.no||0;A+=v.abs||0});
+ document.getElementById('sum').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="font-size:18px">Все голоса вместе</h3><b>${Y+N+A} голосов</b></div>${bar(Y,A,N)}<div class="vm"><span>Да ${Y}</span><span>Воздержались ${A}</span><span>Нет ${N}</span></div>`;
+ document.getElementById('list').innerHTML=items.filter(i=>f==='all'||i.k===f).map(i=>{const v=d[i.id]||{y:0},mine=(v.by||{})[me],y=v.yes||0,n=v.no||0,a=v.abs||0;return `<article class="bill"><span class="tag">${i.id} · ${i.date} · ${i.k==='bill'?'Законопроект':'Инициатива'}</span><h3>${BPE.esc(i.title)}</h3><p>${BPE.esc(i.desc)}</p><div class="vb">${[['yes','Да'],['abs','Воздержался'],['no','Нет']].map(c=>`<button data-id="${i.id}" data-c="${c[0]}" class="${mine===c[0]?'sel':''}" ${mine?'disabled':''}>${c[1]}</button>`).join('')}</div>${bar(y,a,n)}<div class="vm"><span>Да ${y}</span><span>Возд. ${a}</span><span>Нет ${n}</span></div><p style="margin:12px 0 0"><a href="${i.url}" target="_blank" rel="noopener" style="color:#C8102E;text-decoration:underline;font-weight:700">Первоисточник</a></p></article>`}).join('')}
+document.getElementById('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;if(!who())return BPE.openAuth('reg');const d=rd(),v=d[b.dataset.id]||{yes:0,no:0,abs:0,by:{}};v.by=v.by||{};if(v.by[who()])return;v[b.dataset.c]=(v[b.dataset.c]||0)+1;v.by[who()]=b.dataset.c;d[b.dataset.id]=v;localStorage.setItem(KEY,JSON.stringify(d));draw()};
+document.getElementById('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('#fl button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+draw();document.addEventListener('bpe',draw);
+</script></body></html>

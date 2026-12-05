@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#C8102E">
+<meta name="description" content="Политическая биржа Беларуси: токены политиков и общественных деятелей, рейтинг популярности, голосование за законы и инициативы.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/bpe.css"><title>Политическая биржа Беларуси</title></head><body>
+<div class="orn"></div><header class="top" id="hdr"></header>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<main>
+<div class="wrap hero">
+ <div><h1>Политическая биржа <em>Беларуси</em></h1>
+ <p class="lead">Покупай токены тех, за кого болеешь. Чем больше покупок — тем выше он в рейтинге. Следи за курсом, голосуй за законы и инициативы, одевай своих любимцев.</p>
+ <div class="acts"><a class="btn" href="#market">Открыть рынок</a><button class="btn o" id="heroReg">Получить $1 000 демо-денег</button></div></div>
+ <div><div class="top3" id="top3"></div><div class="stats" id="stats"></div></div>
+</div>
+<section class="sec" id="market"><div class="wrap">
+ <div class="sh"><div><h2>Рынок токенов</h2><p>У каждого — 10 000 000 токенов. Старт — $1,00, дальше цена растёт с каждой покупкой и падает с каждой продажей.</p></div></div>
+ <div class="ctl"><input id="q" type="search" placeholder="Поиск по токену или имени" aria-label="Поиск"><select id="sort" aria-label="Сортировка"><option value="pop">Сначала популярные</option><option value="price">По цене</option><option value="chg">По изменению за 24 ч</option><option value="name">По названию</option></select></div>
+ <div class="fl" id="fl" style="margin-bottom:14px"></div>
+ <div class="tb" id="tb"></div>
+</div></section>
+<section class="sec" id="invest"><div class="wrap">
+ <div class="sh"><div><h2>Инвестировать корзиной</h2><p>Одна сумма — сразу несколько токенов поровну. Продать можно в любой момент.</p></div></div>
+ <div class="cards" id="baskets"></div>
+</div></section>
+<section class="sec"><div class="wrap">
+ <div class="sh"><h2>Как это работает</h2></div>
+ <div class="steps"><div><b>Регистрация</b><span>Создайте аккаунт и получите $1 000 демо-денег.</span></div><div><b>Выбор токена</b><span>Каждый токен — это политик или деятель, под смешным названием.</span></div><div><b>Купить или продать</b><span>Цена зависит от числа купленных токенов. Можно настроить еженедельный автоплан.</span></div><div><b>Одеть и голосовать</b><span>За токены открываются усы, кепки и вышиванки. Ещё можно голосовать за законы оппозиции.</span></div></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><h3 style="font-size:24px">Законы и инициативы оппозиции</h3><p style="margin:6px 0 0">Восемь законопроектов «Новой Беларуси» и пять инициатив демократических сил. Голос: да, нет или воздержался.</p></div><a class="btn" href="vote.html">Перейти к голосованию</a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap"><p><b>Это демо с виртуальной валютой.</b> Реальные деньги не списываются, токены не являются ценными бумагами, криптоактивами или инвестиционным предложением. Цены, рейтинг и балансы хранятся в вашем браузере.</p><p>Люди показаны по открытым источникам для информации. Они не участвуют в проекте и не давали согласия на него. Чтобы исправить или убрать карточку, напишите на адрес из <code>config.js</code>. Названия токенов — юмор и не оценка человека.</p><p><a href="privacy.html" style="text-decoration:underline">Конфиденциальность</a> · <a href="terms.html" style="text-decoration:underline">Условия</a></p></div></footer>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/core.js"></script>
+<script>
+BPE.header('m');
+const G={all:'Все',dem:'Демократические силы',cab:'Кабинет и Офис',pub:'Общество',mem:'Мемориал'};let grp='all';
+const $=i=>document.getElementById(i),P=BPE.PEOPLE;
+$('fl').innerHTML=Object.keys(G).map(k=>`<button data-g="${k}" class="${k==='all'?'on':''}">${G[k]}</button>`).join('');
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;document.querySelectorAll('#fl button').forEach(x=>x.classList.toggle('on',x===b));table()};
+$('q').oninput=table;$('sort').onchange=table;
+function topBlock(){const r=BPE.rank().slice(0,3);$('top3').innerHTML=r.map((p,i)=>`<a class="t3" href="token.html?id=${p.id}">${BPE.av(p)}<div><span class="tag">${i+1} место</span><b class="disp" style="display:block">${BPE.esc(p.tok)}</b><small class="mut">${BPE.esc(p.real)}</small></div><div class="n"><b>${BPE.money(BPE.price(p.id))}</b><br>${BPE.chg(BPE.change(p.id))}</div></a>`).join('');
+ const tot=P.reduce((a,p)=>a+BPE.sold(p.id),0),vol=BPE.S().trades.reduce((a,t)=>a+t.usd,0),us=Object.keys(BPE.S().users).length;
+ $('stats').innerHTML=`<div class="stat"><small>Куплено токенов</small><b>${BPE.n0(tot)}</b></div><div class="stat"><small>Оборот</small><b>${BPE.money(vol)}</b></div><div class="stat"><small>Участников</small><b>${us}</b></div>`;
+ const t=BPE.rank().concat();$('tape').innerHTML=[0,1].map(()=>t.map(p=>`<span><b>${p.t}</b>${BPE.money(BPE.price(p.id))} ${BPE.chg(BPE.change(p.id))}</span>`).join('')).join('')}
+function table(){const q=$('q').value.trim().toLowerCase(),s=$('sort').value;let l=P.filter(p=>(grp==='all'||p.grp===grp)&&(!q||(p.tok+' '+p.real+' '+p.t).toLowerCase().includes(q)));
+ const rk={};BPE.rank().forEach((p,i)=>rk[p.id]=i+1);
+ l.sort((a,b)=>s==='price'?BPE.price(b.id)-BPE.price(a.id):s==='chg'?BPE.change(b.id)-BPE.change(a.id):s==='name'?a.tok.localeCompare(b.tok,'ru'):rk[a.id]-rk[b.id]);
+ $('tb').innerHTML=`<div class="row h"><span>#</span><span>Токен</span><span>Цена</span><span>24 ч</span><span class="bc">Куплено из 10 млн</span><span class="sp">График</span><span class="cta"></span></div>`+(l.length?l.map(p=>`<a class="row" href="token.html?id=${p.id}"><span class="rk">${rk[p.id]}</span><span class="tn">${BPE.av(p)}<span style="min-width:0"><b>${BPE.esc(p.tok)}${p.dead?' †':''}</b><small>${BPE.esc(p.real)} <span class="tk">${p.t}</span></small></span></span><span class="pr">${BPE.money(BPE.price(p.id))}</span><span>${BPE.chg(BPE.change(p.id))}</span><span class="bc"><div class="bar"><i style="width:${Math.max(BPE.sold(p.id)/BPE.SUPPLY*100,BPE.sold(p.id)?1.5:0)}%"></i></div><small class="mut">${BPE.n0(BPE.sold(p.id))} куплено, ${BPE.n0(BPE.left(p.id))} осталось</small></span><span class="sp">${BPE.spark(p.id,90,28)}</span><span class="cta"><span class="btn sm">Купить</span></span></a>`).join(''):'<div class="row"><span></span><span>Ничего не найдено. Попробуйте другое слово.</span></div>')}
+function baskets(){const rk=BPE.rank();const B=[{k:'top',n:'Топ-10',d:'Десять самых популярных токенов на сегодня.',ids:rk.slice(0,10).map(p=>p.id)},{k:'all',n:`Весь рынок (${P.length})`,d:'Равные доли во всех токенах, как индекс биржи.',ids:P.map(p=>p.id)},{k:'mem',n:'Мемориал',d:'Исторические фигуры: Калиновский, Шушкевич, Быков, Карпенко.',ids:P.filter(p=>p.dead).map(p=>p.id)}];
+ $('baskets').innerHTML=B.map(b=>`<div class="card"><h3>${b.n}</h3><p>${b.d} Токенов: ${b.ids.length}.</p><div class="fld"><input type="number" min="1" value="100" aria-label="Сумма в долларах" data-k="${b.k}"><button class="btn" data-k="${b.k}">Инвестировать</button></div><div class="err" data-e="${b.k}"></div></div>`).join('');
+ $('baskets').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.k,b=B.find(x=>x.k===k),a=+$('baskets').querySelector(`input[data-k=${k}]`).value,er=$('baskets').querySelector(`[data-e=${k}]`);if(!BPE.me())return BPE.openAuth('reg');try{const n=BPE.basket(b.ids,a);er.className='ok';er.textContent=`Готово: куплено ${n} токенов на ${BPE.usd(a)}.`}catch(e){er.className='err';er.textContent=e}})}
+$('heroReg').onclick=()=>BPE.me()?location.href='#market':BPE.openAuth('reg');
+function all(){topBlock();table();if(!document.activeElement||document.activeElement.tagName!=='INPUT')baskets()}
+document.addEventListener('bpe',()=>{topBlock();table()});topBlock();table();baskets();
+</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>

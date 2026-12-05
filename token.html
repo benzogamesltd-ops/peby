@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#C8102E"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/bpe.css"><title>Токен — Политическая биржа Беларуси</title></head><body>
+<div class="orn"></div><header class="top" id="hdr"></header>
+<main class="wrap"><div class="tp"><div>
+ <div class="ph"><div id="avBig"></div><div><div id="bd"></div><h1 id="tok"></h1><div class="real" id="real"></div></div></div>
+ <div class="price" id="price"></div><div id="pchg"></div>
+ <div class="rg" id="rg"><button data-r="1d">1 день</button><button data-r="7d">7 дней</button><button data-r="all" class="on">Всё время</button></div>
+ <div class="chart" id="ch"></div>
+ <div class="kv" id="kv"></div>
+ <h3 style="font-size:20px;margin:26px 0 8px">О человеке</h3><div id="about" style="color:#46414b"></div>
+</div>
+<aside><div class="tix" id="tix"></div></aside></div>
+<section class="sec" style="margin-top:20px"><h2 style="font-size:28px;margin-bottom:6px">Одеть политика</h2><p class="mut" style="margin:0 0 18px">Предметы открываются по числу ваших токенов: от 1 до 10. Выберите предмет и подвигайте ползунки. Одежда видна только вам.</p>
+ <div class="dress"><div class="pic" id="pic"></div><div><div class="items" id="items"></div><div class="sl" id="ctl" style="display:none"><label>Влево/вправо <input type="range" id="cx" min="0" max="100"></label><label>Вверх/вниз <input type="range" id="cy" min="0" max="100"></label><label>Размер <input type="range" id="cs" min="40" max="220"></label><button class="btn o sm" id="rm">Снять предмет</button></div><button class="btn o sm" id="clr" style="margin-top:12px">Снять всё</button></div></div></section>
+<section class="sec"><h2 style="font-size:28px;margin-bottom:10px">Последние сделки</h2><div class="feed" id="feed"></div></section>
+</main>
+<footer class="ft"><div class="wrap"><p>Демо с виртуальной валютой: деньги не списываются, токен не является ценной бумагой или криптоактивом. Сведения о человеке — по открытым источникам и требуют проверки.</p></div></footer>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/core.js"></script>
+<script>
+BPE.header('m');
+const GN={dem:'Демократические силы',cab:'Кабинет и Офис',pub:'Общество',mem:'Мемориал'};
+const id=new URLSearchParams(location.search).get('id')||'tiha',p=BPE.BY[id]||BPE.BY.tiha,ID=p.id,$=i=>document.getElementById(i);
+document.title=p.tok+' ('+p.t+') — Политическая биржа Беларуси';
+const ITEMS=[
+['m1','Усы классические',1,50,63,'<path d="M-14 0C-10-6-3-5 0-1C3-5 10-6 14 0C9 3 4 2 0 3C-4 2-9 3-14 0Z" fill="#2b1d14"/>'],
+['m2','Усы «руль»',1,50,63,'<path d="M-18 4C-18-2-12-3-8-1C-4-4 4-4 8-1C12-3 18-2 18 4C16 0 12 1 8 2C4 0-4 0-8 2C-12 1-16 0-18 4Z" fill="#2b1d14"/>'],
+['m3','Усы-ниточка',1,50,63,'<rect x="-12" y="-1" width="24" height="2" rx="1" fill="#1b1b1b"/>'],
+['rb','Стужка на груди',1,36,95,'<path d="M-5 0H5L8 16L0 12L-8 16Z" fill="#fff" stroke="#ddd"/><path d="M-1.6 0H1.6V13L0 12L-1.6 13Z" fill="#c8102e"/>'],
+['gl','Очки',2,50,43,'<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="-9" r="7"/><circle cx="9" r="7"/><path d="M-2 0H2"/></g>'],
+['sg','Тёмные очки',2,50,43,'<rect x="-17" y="-5" width="14" height="9" rx="4" fill="#111"/><rect x="3" y="-5" width="14" height="9" rx="4" fill="#111"/><path d="M-3-2H3" stroke="#111" stroke-width="1.5"/>'],
+['hp','Наушники',3,50,28,'<path d="M-22 6C-22-18 22-18 22 6" fill="none" stroke="#222" stroke-width="3"/><rect x="-26" y="2" width="8" height="14" rx="3" fill="#C8102E"/><rect x="18" y="2" width="8" height="14" rx="3" fill="#C8102E"/>'],
+['cp','Кепка',3,50,18,'<path d="M-18 4C-18-14 18-14 18 4Z" fill="#2c5aa0"/><path d="M-18 4H27C27 9-18 9-18 4Z" fill="#1e3f73"/>'],
+['bc','Бел-чырвона-белая кепка',3,50,18,'<path d="M-18 4C-18-14 18-14 18 4Z" fill="#fff" stroke="#ddd"/><path d="M-5-12.5C-2-13.5 2-13.5 5-12.5L6 4H-6Z" fill="#c8102e"/><path d="M-18 4H27C27 9-18 9-18 4Z" fill="#c8102e"/>'],
+['bs','Бел-чырвона-белый шарф',3,50,86,'<path d="M-24 0C-10 8 10 8 24 0V7C10 15-10 15-24 7Z" fill="#fff" stroke="#ddd"/><path d="M-24 2.3C-10 10.3 10 10.3 24 2.3V4.7C10 12.7-10 12.7-24 4.7Z" fill="#c8102e"/><rect x="8" y="6" width="7" height="16" rx="2" fill="#fff" stroke="#ddd"/><rect x="8" y="11" width="7" height="5" fill="#c8102e"/>'],
+['bn','Шапка с помпоном',4,50,17,'<path d="M-18 5C-18-15 18-15 18 5Z" fill="#c0392b"/><rect x="-18" y="2" width="36" height="6" rx="3" fill="#8e2a20"/><circle cy="-16" r="5" fill="#f2f2f2" stroke="#ddd"/>'],
+['cw','Венок с васильками',4,50,14,'<g><circle cx="-18" cy="2" r="3.5" fill="#3a6fd8"/><circle cx="-11" cy="-3" r="3.5" fill="#3a6fd8"/><circle cx="-4" cy="-5" r="3.5" fill="#e9c77b"/><circle cx="4" cy="-5" r="3.5" fill="#3a6fd8"/><circle cx="11" cy="-3" r="3.5" fill="#e9c77b"/><circle cx="18" cy="2" r="3.5" fill="#3a6fd8"/></g>'],
+['ua','Ушанка',5,50,18,'<path d="M-20 4C-20-16 20-16 20 4V16H14V4H-14V16H-20Z" fill="#7a5a3a"/>'],
+['fw','Венок',5,50,14,'<g><circle cx="-18" cy="2" r="3.5" fill="#e9c77b"/><circle cx="-11" cy="-3" r="3.5" fill="#d9534f"/><circle cx="-4" cy="-5" r="3.5" fill="#fff" stroke="#ddd"/><circle cx="4" cy="-5" r="3.5" fill="#e9c77b"/><circle cx="11" cy="-3" r="3.5" fill="#d9534f"/><circle cx="18" cy="2" r="3.5" fill="#fff" stroke="#ddd"/></g>'],
+['kr','Каралі (коралловые бусы)',5,50,84,'<g fill="#d0222f"><circle cx="-14" r="2.2"/><circle cx="-10" cy="3" r="2.2"/><circle cx="-5" cy="5" r="2.2"/><circle cy="5.5" r="2.2"/><circle cx="5" cy="5" r="2.2"/><circle cx="10" cy="3" r="2.2"/><circle cx="14" r="2.2"/></g>'],
+['bd','Борода',6,50,72,'<path d="M-20-6C-20 18 20 18 20-6C14 4-14 4-20-6Z" fill="#5b4030"/>'],
+['bt','Бабочка',6,50,90,'<path d="M0 0L-10-6V6ZM0 0L10-6V6Z" fill="#b3262e"/><circle r="2.2" fill="#8e1a20"/>'],
+['mg','Магерка',6,50,18,'<path d="M-20 4L-14-10H14L20 4Z" fill="#8c1c2c"/><rect x="-20" y="2" width="40" height="5" rx="2" fill="#2f2f2f"/><path d="M-12-4H12" stroke="#e9c77b" stroke-width="1.5"/>'],
+['ti','Галстук',7,50,88,'<path d="M-3-4H3L5 12L0 18L-5 12Z" fill="#1f3a6b"/>'],
+['sc','Шарф',7,50,86,'<path d="M-24 0C-10 8 10 8 24 0V7C10 15-10 15-24 7Z" fill="#d9534f"/><rect x="8" y="6" width="7" height="16" rx="2" fill="#d9534f"/>'],
+['rn','Ручник (вышитое полотенце)',7,50,92,'<path d="M-24 0H24V12H-24Z" fill="#fff" stroke="#ddd"/><path d="M-24 2H24M-24 10H24" stroke="#c8102e" stroke-width="1.6"/><path d="M-22 6L-18 4L-14 6L-10 4L-6 6L-2 4L2 6L6 4L10 6L14 4L18 6L22 4" fill="none" stroke="#c8102e" stroke-width="1"/>'],
+['th','Цилиндр',8,50,16,'<rect x="-12" y="-22" width="24" height="22" fill="#1a1a1a"/><rect x="-20" y="0" width="40" height="4" rx="2" fill="#1a1a1a"/><rect x="-12" y="-6" width="24" height="4" fill="#8b1a1a"/>'],
+['sp','Слуцкий пояс',8,50,88,'<path d="M-24-10L-16-14L24 14L16 18Z" fill="#e9c77b"/><path d="M-22-9L-14-13L22 14L14 17Z" fill="#c8102e" opacity=".85"/>'],
+['vy','Вышиванка',9,50,93,'<path d="M-22 0H22V10H-22Z" fill="#fff" stroke="#ddd"/><path d="M-22 5L-18 1L-14 5L-10 1L-6 5L-2 1L2 5L6 1L10 5L14 1L18 5L22 1" fill="none" stroke="#c8102e" stroke-width="1.6"/>'],
+['cr','Корона',10,50,16,'<path d="M-16 4L-18-12L-8-4L0-14L8-4L18-12L16 4Z" fill="#e9c77b" stroke="#a8802a"/>']];
+let rng='all',tab='buy',sel=null;
+const D=()=>{const S=BPE.S(),u=S.me||'_';S.dress[u]=S.dress[u]||{};return S.dress[u][ID]=S.dress[u][ID]||[]};
+function head(){$('avBig').innerHTML=BPE.av(p,'big');$('tok').textContent=p.tok+(p.dead?' †':'');$('real').innerHTML=BPE.esc(p.real)+' · <span class="tk">'+p.t+'</span>';
+ $('bd').innerHTML=`<span class="bdg r">${GN[p.grp]}</span>`+(p.dead?'<span class="bdg">Мемориальный токен</span>':'');
+ const bi=(p.role?`<p style="margin:0 0 8px"><b>${BPE.esc(p.role)}</b></p>`:'')+(p.bio?`<p style="margin:0 0 8px">${BPE.esc(p.bio)}</p>`:'');
+ $('about').innerHTML=bi+(p.src?`<p><a href="${p.src}" target="_blank" rel="noopener" style="color:#C8102E;text-decoration:underline">Источник</a></p>`:'<p class="mut">Источник уточняется — сведения требуют проверки.</p>')+(p.photoSrc?`<p class="mut" style="font-size:13px">Фото: <a href="${p.photoSrc}" target="_blank" rel="noopener" style="text-decoration:underline">источник и лицензия</a></p>`:'')}
+function stats(){const s=BPE.sold(ID),rk=BPE.rank().findIndex(x=>x.id===ID)+1;$('price').textContent=BPE.money(BPE.price(ID));$('pchg').innerHTML=BPE.chg(BPE.change(ID))+' <span class="mut">за 24 часа</span>';
+ $('kv').innerHTML=`<div><small>Место в рейтинге</small><b>${rk} из ${BPE.PEOPLE.length}</b></div><div><small>Куплено</small><b>${BPE.n0(s)}</b></div><div><small>Осталось</small><b>${BPE.n0(BPE.left(ID))}</b></div><div><small>У вас</small><b>${BPE.n0(BPE.hold(ID))}</b></div>`;BPE.chart($('ch'),ID,rng)}
+$('rg').onclick=e=>{const b=e.target.closest('button');if(!b)return;rng=b.dataset.r;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));BPE.chart($('ch'),ID,rng)};
+let qv=1000,av2=25,msg='';
+function ticket(){const u=BPE.me(),h=BPE.hold(ID);
+ let body='';
+ if(tab==='buy'){const q=Math.max(0,Math.floor(qv)||0),x=q>=1?BPE.qBuy(ID,q):null;body=`<label for="qv">Сколько токенов купить</label><input id="qv" type="number" min="1" value="${qv}"><div class="q">${[100,1000,10000,50000].map(v=>`<button data-v="${v}">${BPE.n0(v)}</button>`).join('')}</div><div class="sum"><div><span>Цена сейчас</span><b>${BPE.money(BPE.price(ID))}</b></div>${x?`<div><span>Средняя цена</span><b>${BPE.money(x.avg)}</b></div><div><span>Комиссия 1%</span><b>${BPE.money(x.fee)}</b></div><div><span>Цена после покупки</span><b>${BPE.money(x.after)}</b></div><div style="font-size:17px;border-top:1px solid #EADFE0;margin-top:6px;padding-top:8px"><span>Итого</span><b>${BPE.money(x.total)}</b></div>`:''}</div><button class="btn" style="width:100%" id="act">Купить</button>`}
+ else if(tab==='sell'){const q=Math.max(0,Math.floor(qv)||0),x=q>=1&&q<=h?BPE.qSell(ID,q):null;body=`<label for="qv">Сколько токенов продать</label><input id="qv" type="number" min="1" max="${h}" value="${Math.min(qv,h)||''}"><div class="q">${[25,50,100].map(v=>`<button data-p="${v}">${v}%</button>`).join('')}</div><div class="sum"><div><span>У вас токенов</span><b>${BPE.n0(h)}</b></div>${x?`<div><span>Средняя цена</span><b>${BPE.money(x.avg)}</b></div><div><span>Комиссия 1%</span><b>${BPE.money(x.fee)}</b></div><div style="font-size:17px;border-top:1px solid #EADFE0;margin-top:6px;padding-top:8px"><span>Вы получите</span><b>${BPE.money(x.total)}</b></div>`:''}</div><button class="btn o" style="width:100%" id="act" ${h?'':'disabled'}>Продать</button>`}
+ else{body=`<p class="mut" style="margin:0 0 6px">Каждую неделю на выбранную сумму автоматически покупается этот токен. Первая покупка — сразу. Отменить можно в портфеле.</p><label for="av">Сумма в неделю, $</label><input id="av" type="number" min="1" value="${av2}"><div class="q">${[10,25,50,100].map(v=>`<button data-a="${v}">$${v}</button>`).join('')}</div><button class="btn k" style="width:100%" id="act">Запустить план</button>`}
+ $('tix').innerHTML=`<div class="tabs"><button data-t="buy" class="${tab==='buy'?'on':''}">Купить</button><button data-t="sell" class="${tab==='sell'?'on':''}">Продать</button><button data-t="plan" class="${tab==='plan'?'on':''}">Инвестировать</button></div>${u?`<div class="mut" style="margin-bottom:4px">Доступно: <b style="color:#17171B">${BPE.money(BPE.cash())}</b> <a href="#" id="tp" style="color:#C8102E;text-decoration:underline">пополнить</a></div>`:''}${body}<div class="${msg.startsWith('ok:')?'ok':'err'}" id="er" style="margin-top:8px">${msg.replace(/^ok:/,'')}</div>${u?'':'<p class="mut" style="font-size:13px">Чтобы торговать, войдите или зарегистрируйтесь: получите $1 000 демо-денег.</p>'}`;
+ const el=i=>$('tix').querySelector(i);
+ $('tix').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;msg='';ticket()});
+ const tp=el('#tp');if(tp)tp.onclick=e=>{e.preventDefault();BPE.openTopup()};
+ const inp=el('#qv');if(inp)inp.oninput=()=>{qv=+inp.value;const pos=inp.selectionStart;msg='';ticket();const n=el('#qv');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+ const ai=el('#av');if(ai)ai.oninput=()=>{av2=+ai.value};
+ $('tix').querySelectorAll('.q button').forEach(b=>b.onclick=()=>{if(b.dataset.v)qv=+b.dataset.v;if(b.dataset.p)qv=Math.floor(BPE.hold(ID)*b.dataset.p/100);if(b.dataset.a)av2=+b.dataset.a;msg='';ticket()});
+ el('#act').onclick=()=>{if(!BPE.me())return BPE.openAuth('reg');try{if(tab==='buy'){const x=BPE.trade('buy',ID,qv);msg='ok:Куплено '+BPE.n0(qv)+' токенов за '+BPE.money(x.total)}else if(tab==='sell'){const x=BPE.trade('sell',ID,qv);msg='ok:Продано '+BPE.n0(qv)+' токенов за '+BPE.money(x.total)}else{BPE.addPlan(ID,av2);msg='ok:План запущен: '+BPE.usd(av2)+' в неделю. Первая покупка сделана.'}}catch(e){msg=String(e)}all()}}
+function pic(){const o=D().map(d=>{const it=ITEMS.find(i=>i[0]===d.id);return it?`<g transform="translate(${d.x} ${d.y}) scale(${d.s/100})">${it[5]}</g>`:''}).join('');
+ $('pic').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="44" rx="19" ry="24" fill="#E8CFC6"/><rect x="43" y="64" width="14" height="16" fill="#DDBFB5"/><path d="M12 100C14 82 30 76 50 76C70 76 86 82 88 100Z" fill="#C8102E"/></svg><img src="photos/${ID}.jpg" data-id="${ID}" alt="" onerror="BPE.imgErr(this)"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${o}</svg>`}
+function items(){const h=BPE.hold(ID),on=D().map(d=>d.id);$('items').innerHTML=ITEMS.map(i=>{const ok=h>=i[2];return `<button class="it ${on.includes(i[0])?'on':''}" data-id="${i[0]}" ${ok?'':'disabled'}><svg viewBox="-30 -25 60 50"><g transform="scale(1.3)">${i[5]}</g></svg>${i[1]}<small>${ok?(on.includes(i[0])?'надето':'доступно'):'нужно '+i[2]+' '+(i[2]===1?'токен':i[2]<5?'токена':'токенов')}</small></button>`}).join('');$('ctl').style.display=sel?'flex':'none';const d=D().find(x=>x.id===sel);if(d){$('cx').value=d.x;$('cy').value=d.y;$('cs').value=d.s}}
+$('items').onclick=e=>{const b=e.target.closest('.it');if(!b||b.disabled)return;const i=b.dataset.id,d=D(),k=d.findIndex(x=>x.id===i);if(k>=0){d.splice(k,1);sel=null}else{const it=ITEMS.find(z=>z[0]===i);d.push({id:i,x:it[3],y:it[4],s:100});sel=i}BPE.save()};
+['cx','cy','cs'].forEach(i=>$(i).oninput=()=>{const d=D().find(x=>x.id===sel);if(!d)return;d.x=+$('cx').value;d.y=+$('cy').value;d.s=+$('cs').value;pic()});
+['cx','cy','cs'].forEach(i=>$(i).onchange=()=>BPE.save());
+$('rm').onclick=()=>{const d=D(),k=d.findIndex(x=>x.id===sel);if(k>=0)d.splice(k,1);sel=null;BPE.save()};$('clr').onclick=()=>{D().length=0;sel=null;BPE.save()};
+function feed(){const t=BPE.S().trades.filter(x=>x.id===ID).slice(-8).reverse();$('feed').innerHTML=t.length?t.map(x=>`<div><span>${x.side==='buy'?'<b class="up">Покупка</b>':'<b class="dn">Продажа</b>'} ${BPE.n0(x.q)} токенов</span><span>${BPE.money(x.usd)} <span class="mut">${new Date(x.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></span></div>`).join(''):'<div class="mut">Сделок пока нет. Станьте первым.</div>'}
+function all(){stats();ticket();items();pic();feed()}
+head();all();document.addEventListener('bpe',()=>{if(document.activeElement&&document.activeElement.id==='qv')return;all()});
+</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>

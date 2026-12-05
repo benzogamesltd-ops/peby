@@ -1,0 +1,9 @@
+server {
+    listen 80;
+    server_name YOUR-DOMAIN.example www.YOUR-DOMAIN.example;
+    root /var/www/belarus-political-exchange;
+    index index.html;
+    location / { try_files $uri $uri/ /index.html; }
+    location = /sw.js { add_header Cache-Control "no-cache"; }
+    location ~ /\. { deny all; }
+}
