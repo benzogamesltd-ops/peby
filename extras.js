@@ -12,7 +12,7 @@ B.rank=rank;B.votes=votes;B.score=score;
 /* демо-голоса для витрины */
 if(S.seeded&&!S.votelog.length){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;B.PEOPLE.forEach(p=>{const v=Math.floor(r()*r()*120);if(v){S.votes[p.id]=v;S.votelog.push({id:p.id,ts:Date.now()-3600e3})}});try{B.save()}catch(e){}}
 /* 3D-монета: две грани и толщина из слоёв */
-const coin3d=(id,s,t,n)=>{const v=(window.BPE_COIN||{})[id]||'red',h=n||5;let e='';for(let z=-h;z<=h;z+=(h>3?1:h)){e+=`<i class="e" style="--z:${z}px"></i>`}return `<div class="c3 ${v}" style="--s:${s}px;--h:${h+1}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/pahonia-${v}.svg" alt=""></span></div>`};B.coin3d=coin3d;
+const coin3d=(id,s,t,n)=>{const v=(window.BPE_COIN||{})[id]||'red',h=n||5;let e='';for(let z=-h;z<=h;z+=(h>3?1:h)){e+=`<i class="e" style="--z:${z}px"></i>`}return `<div class="c3 ${v}" style="--s:${s}px;--h:${h+1}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/pahonia.svg" alt=""></span></div>`};B.coin3d=coin3d;
 /* логотип под фото */
 const av0=B.av;B.avPhoto=av0;B.av=(p,c)=>av0(p,c).replace(/(<div class="av[^"]*">)(.)/,`$1<img class="lg" src="logos/${p.id}.svg" alt="" loading="lazy">$2`);
 /* всплывающие окна */
@@ -40,3 +40,10 @@ function ring(){const h=document.querySelector('.hero');if(!h||!$('top3')||$('ri
 function live(){if(!S.seeded)return;const go=()=>{const r=rank().slice(0,30),p=r[Math.floor(Math.random()*r.length)];toast(p.id,Math.random()<.5?`Участник проголосовал за «${B.esc(p.tok)}»`:`Участник купил ${B.n0(20+Math.random()*900)} токенов «${B.esc(p.tok)}»`);setTimeout(go,7000+Math.random()*6000)};setTimeout(go,4000)}
 document.addEventListener('DOMContentLoaded',()=>{ring();voteCard();live()});
 })();
+
+/* монеты в списке вращаются только под курсором; при уходе доворачивают оборот до конца */
+(()=>{let cur=null;const go=r=>{const c=r.querySelector('.c3');if(!c)return;if(c._a){c._a.effect.updateTiming({iterations:Infinity});return}
+ c._a=c.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(360deg)'}],{duration:2200,iterations:Infinity});c._a.onfinish=()=>{c._a=null}};
+ const st=r=>{const c=r.querySelector('.c3');if(!c||!c._a)return;const a=c._a,i=a.effect.getComputedTiming().currentIteration||0;a.effect.updateTiming({iterations:i+1})};
+ document.addEventListener('mouseover',ev=>{const r=ev.target.closest&&ev.target.closest('a.row');if(!r||r===cur)return;if(cur)st(cur);cur=r;go(r)});
+ document.addEventListener('mouseout',ev=>{const r=ev.target.closest&&ev.target.closest('a.row');if(r&&r===cur&&!r.contains(ev.relatedTarget)){st(r);cur=null}})})();

@@ -43,3 +43,5 @@
 .lgw{width:46px;height:46px;perspective:260px;display:block}.lgw .c3{will-change:transform}@media(max-width:980px){.lgw{width:38px;height:38px}}
 
 .coinbig{margin-left:auto;padding-right:6px}.coinbig .lgw{filter:drop-shadow(0 6px 8px rgba(122,15,36,.3))}@media(max-width:560px){.coinbig{display:none}}
+
+.row .c3{animation:none}
