@@ -1,0 +1,7 @@
+wrangler.jsonc
+.assetsignore
+.git
+README.md
+supabase.sql
+nginx.conf.example
+netlify.toml
