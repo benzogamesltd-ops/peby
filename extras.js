@@ -12,7 +12,7 @@ B.rank=rank;B.votes=votes;B.score=score;
 /* демо-голоса для витрины */
 if(S.seeded&&!S.votelog.length){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;B.PEOPLE.forEach(p=>{const v=Math.floor(r()*r()*120);if(v){S.votes[p.id]=v;S.votelog.push({id:p.id,ts:Date.now()-3600e3})}});try{B.save()}catch(e){}}
 /* 3D-монета: две грани и толщина из слоёв */
-const coin3d=(id,s,t)=>{let e='';for(let z=-5;z<=5;z++)e+=`<i class="e" style="--z:${z}px"></i>`;return `<div class="c3 ${(window.BPE_COIN||{})[id]||''}" style="--s:${s}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/${id}.svg" alt=""></span></div>`};B.coin3d=coin3d;
+const coin3d=(id,s,t,n)=>{const v=(window.BPE_COIN||{})[id]||'red',h=n||5;let e='';for(let z=-h;z<=h;z+=(h>3?1:h)){e+=`<i class="e" style="--z:${z}px"></i>`}return `<div class="c3 ${v}" style="--s:${s}px;--h:${h+1}px;animation-duration:${t||7}s">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="b"><img src="logos/pahonia-${v}.svg" alt=""></span></div>`};B.coin3d=coin3d;
 /* логотип под фото */
 const av0=B.av;B.avPhoto=av0;B.av=(p,c)=>av0(p,c).replace(/(<div class="av[^"]*">)(.)/,`$1<img class="lg" src="logos/${p.id}.svg" alt="" loading="lazy">$2`);
 /* всплывающие окна */

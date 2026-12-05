@@ -34,8 +34,9 @@ const priceAt=(id,t)=>{const h=S.hist[id]||[];let v=1;for(const e of h){if(e[0]<
 const change=id=>{const p=price(id),b=priceAt(id,Date.now()-DAY);return b?(p-b)/b:0};
 const chg=c=>`<span class="${c>=0?'up':'dn'}">${c>=0?'▲':'▼'} ${Math.abs(c*100).toFixed(2).replace('.',',')}%</span>`;
 const rank=()=>PEOPLE.slice().sort((a,b)=>sold(b.id)-sold(a.id)||a.tok.localeCompare(b.tok,'ru'));
+function phSrc(p,w){if((window.BPE_LOCALPH||[]).includes(p.id))return 'photos/'+p.id+'.jpg';if(!p.photo)return '';return /Special:FilePath/.test(p.photo)?p.photo+'?width='+w:p.photo}
 function imgErr(el){const p=BY[el.dataset.id];if(p&&p.photo&&!el.dataset.f){el.dataset.f=1;el.referrerPolicy='no-referrer';el.src=p.photo}else el.remove()}
-function av(p,cls){const l=p.tok[0];return `<div class="av ${cls||''}">${l}<img src="photos/${p.id}.jpg" data-id="${p.id}" alt="" loading="lazy" onerror="BPE.imgErr(this)"></div>`}
+function av(p,cls){const l=p.tok[0],w=/big/.test(cls||'')?480:160,s=phSrc(p,w);return `<div class="av ${cls||''}">${l}${s?`<img src="${s}" data-id="${p.id}" alt="" referrerpolicy="no-referrer" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="BPE.imgErr(this)">`:''}</div>`}
 function spark(id,w,h){const hs=(S.hist[id]||[]).slice(-24);const v=hs.length>1?hs.map(e=>e[1]):[1,1];const mn=Math.min(...v),mx=Math.max(...v),sp=(mx-mn)||1;const pts=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-3-(y-mn)/sp*(h-6)).toFixed(1)}`).join(' ');const up=v[v.length-1]>=v[0];return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${up?'#2457C5':'#C8102E'}" stroke-width="2" stroke-linejoin="round"/></svg>`}
 function chart(el,id,range){const now=Date.now(),h=S.hist[id]||[];const span=range==='1d'?DAY:range==='7d'?7*DAY:Math.max(now-(h[0]?h[0][0]:now-DAY),DAY);const t0=now-span;let pts=[[t0,priceAt(id,t0)]];h.forEach(e=>{if(e[0]>t0)pts.push([e[0],e[1]])});pts.push([now,price(id)]);
  const W=800,H=280,pl=54,pb=22,vals=pts.map(p=>p[1]);let mn=Math.min(...vals),mx=Math.max(...vals);if(mx-mn<.02){mn-=.01;mx+=.01}const pad=(mx-mn)*.12;mn-=pad;mx+=pad;
