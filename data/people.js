@@ -65,7 +65,7 @@ window.BPE_PEOPLE=[
 {
 "id": "bobr",
 "t": "BOBR",
-"tok": "Бобёр-Банкир",
+"tok": "Барбарис",
 "real": "Виктор Бабарико",
 "grp": "pub",
 "dead": 0,
@@ -449,7 +449,7 @@ window.BPE_PEOPLE=[
 {
 "id": "bypol",
 "t": "BYPOL",
-"tok": "Барбарис",
+"tok": "Бабёр-Ветеран",
 "real": "Вадим Прокопьев",
 "grp": "dem",
 "dead": 0,
