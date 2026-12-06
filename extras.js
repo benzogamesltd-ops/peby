@@ -47,3 +47,8 @@ document.addEventListener('DOMContentLoaded',()=>{ring();voteCard();live()});
  const st=r=>{const c=r.querySelector('.c3');if(!c||!c._a)return;const a=c._a,i=a.effect.getComputedTiming().currentIteration||0;a.effect.updateTiming({iterations:i+1})};
  document.addEventListener('mouseover',ev=>{const r=ev.target.closest&&ev.target.closest('a.row');if(!r||r===cur)return;if(cur)st(cur);cur=r;go(r)});
  document.addEventListener('mouseout',ev=>{const r=ev.target.closest&&ev.target.closest('a.row');if(r&&r===cur&&!r.contains(ev.relatedTarget)){st(r);cur=null}})})();
+
+/* бургер-меню */
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#bgr');const h=document.getElementById('hdr');if(!h)return;
+ if(b){const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(h.classList.contains('open')&&ev.target.closest&&ev.target.closest('.links a')){h.classList.remove('open')}});

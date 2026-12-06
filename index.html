@@ -21,6 +21,7 @@
  <div class="fl" id="fl" style="margin-bottom:14px"></div>
  <div class="tb" id="tb"></div>
 </div></section>
+<section class="sec" id="newsb"><div class="wrap"><div class="sh"><h2>Последние новости</h2><a class="btn sm" href="news.html" style="background:none;border:1.5px solid var(--red);color:var(--red)">Все новости</a></div><div class="nb" id="nb" translate="no"></div></div></section>
 <section class="sec" id="invest"><div class="wrap">
  <div class="sh"><div><h2>Инвестировать корзиной</h2><p>Одна сумма — сразу несколько токенов поровну. Продать можно в любой момент.</p></div></div>
  <div class="cards" id="baskets"></div>
@@ -32,7 +33,7 @@
 <section class="sec"><div class="wrap"><div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><h3 style="font-size:24px">Законы и инициативы оппозиции</h3><p style="margin:6px 0 0">Восемь законопроектов «Новой Беларуси» и пять инициатив демократических сил. Голос: да, нет или воздержался.</p></div><a class="btn" href="vote.html">Перейти к голосованию</a></div></div></section>
 </main>
 <footer class="ft"><div class="wrap"><p><b>Это демо с виртуальной валютой.</b> Реальные деньги не списываются, токены не являются ценными бумагами, криптоактивами или инвестиционным предложением. Цены, рейтинг и балансы хранятся в вашем браузере.</p><p>Люди показаны по открытым источникам для информации. Они не участвуют в проекте и не давали согласия на него. Чтобы исправить или убрать карточку, напишите на адрес из <code>config.js</code>.</p><p><a href="privacy.html" style="text-decoration:underline">Конфиденциальность</a> · <a href="terms.html" style="text-decoration:underline">Условия</a> · <a href="news.html" style="text-decoration:underline">Новости</a> · <a href="legal.html" style="text-decoration:underline">Юридические аспекты</a></p></div></footer>
-<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/coins.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/coins.js"></script><script src="/data/news.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
 <script>
 BPE.header('m');
 const G={all:'Все',dem:'Демократические силы',cab:'Кабинет и Офис',pub:'Общество',mem:'Мемориал'};let grp='all';
@@ -54,4 +55,7 @@ function baskets(){const rk=BPE.rank();const B=[{k:'top',n:'Топ-10',d:'Дес
 $('heroReg').onclick=()=>BPE.me()?location.href='#market':BPE.openAuth('reg');
 function all(){topBlock();table();if(!document.activeElement||document.activeElement.tagName!=='INPUT')baskets()}
 document.addEventListener('bpe',()=>{topBlock();table()});topBlock();table();baskets();
-</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>
+</script><script>(()=>{const L=window.BPE_LANG||'ru',t=new Date().toISOString().slice(0,10),BEM='студзеня лютага сакавіка красавіка траўня чэрвеня ліпеня жніўня верасня кастрычніка лістапада снежня'.split(' '),fd=d=>{const[y,m,dd]=d.split('-').map(Number);return L==='be'?dd+' '+BEM[m-1]+' '+y:new Date(d+'T12:00:00').toLocaleDateString(window.BPE_LOC||'ru-RU',{day:'numeric',month:'long',year:'numeric'})};
+const a=(window.BPE_NEWS||[]).filter(n=>n.d<=t).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,3);const el=document.getElementById('nb');if(!a.length){document.getElementById('newsb').remove();return}
+el.innerHTML=a.map(n=>`<a class="nc" href="news.html"><time>${fd(n.d)}</time><b>${BPE.esc(n.t[L]||n.t.ru)}</b><span>${BPE.esc((n.b[L]||n.b.ru).slice(0,150))}…</span></a>`).join('')})()</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>
