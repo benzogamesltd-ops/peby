@@ -8,3 +8,6 @@
 - STRIPE-PLAN.md — план платного голоса
 - supabase.sql — схема для будущего общего бэкенда
 Пока всё хранится в браузере (localStorage). Реальные платежи — только после консультации с юристом.
+
+## Адрес сайта
+https://peby.benzogamesltd.workers.dev (Cloudflare Workers, деплой после каждого push в main)
