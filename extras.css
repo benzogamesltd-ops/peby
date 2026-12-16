@@ -87,3 +87,10 @@ header.top.open .bm i:nth-child(1){transform:translateY(7px) rotate(45deg)}heade
 @media(max-width:560px){.fld{flex-wrap:wrap}.fld input{flex:1 1 100%}.fld .btn{flex:1 1 100%}.card,.bill,.cd{min-width:0}.cards>*{min-width:0}}
 @media(max-width:560px){#fl,#cfl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-right:-16px;padding-right:16px}#fl::-webkit-scrollbar,#cfl::-webkit-scrollbar{display:none}#fl button,#cfl button{white-space:nowrap;flex:none}}
 @media(max-width:980px){.row .lgw{zoom:.7;width:54px;height:54px}.row .tn .fv{padding:0 2px 0 6px;font-size:17px}}
+
+/* нет ни одного фото: колонку «Фото» скрываем */
+.tb.nph .row>span:nth-child(2){display:none}
+.tb.nph .row{grid-template-columns:36px 56px minmax(150px,2fr) 1fr 90px minmax(130px,1.3fr) 96px 92px}
+@media(max-width:980px){.tb.nph .row{grid-template-columns:30px 40px minmax(0,1fr) 90px 80px 90px}}
+@media(max-width:560px){.tb.nph .row{grid-template-columns:24px 38px minmax(0,1fr) 70px}}
+.cards>*{min-width:0}.fld .btn{white-space:nowrap}

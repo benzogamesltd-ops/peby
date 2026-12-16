@@ -1977,12 +1977,12 @@ window.BPE_DICT=[
 "Für 1 € abstimmen"
 ],
 [
-"Первые места закреплены за лидерами: Тихановская, Латушко, Рыжиченко, Тихановский; затем идут токены с фото.",
-"Перші місця закріплені за лідерами: Тихановська, Латушко, Рижиченко, Тихановський; далі — токени з фото.",
-"Першыя месцы замацаваныя за лідарамі: Ціханоўская, Латушка, Рыжычэнка, Ціханоўскі; далей — токены з фота.",
-"Pierwsze miejsca zarezerwowane dla liderów: Cichanouska, Łatuszka, Ryżyczenko, Cichanouski; dalej tokeny ze zdjęciem.",
-"The top places are reserved for the leaders: Tsikhanouskaya, Latushka, Ryzhychenka, Tsikhanouski; then tokens with a photo.",
-"Die ersten Plätze sind den Anführern vorbehalten: Tichanowskaja, Latuschko, Ryschitschenko, Tichanowski; danach Token mit Foto."
+"Первые места закреплены за лидерами: Тихановская, Латушко, Рыжиченко, Тихановский; дальше место зависит от числа купленных токенов.",
+"Перші місця закріплені за лідерами: Тихановська, Латушко, Рижиченко, Тихановський; далі місце залежить від кількості куплених токенів.",
+"Першыя месцы замацаваныя за лідарамі: Ціханоўская, Латушка, Рыжычэнка, Ціханоўскі; далей месца залежыць ад колькасці купленых токенаў.",
+"Pierwsze miejsca zarezerwowane dla liderów: Cichanouska, Łatuszka, Ryżyczenko, Cichanouski; dalej miejsce zależy od liczby kupionych tokenów.",
+"The top places are reserved for the leaders: Tsikhanouskaya, Latushka, Ryzhychenka, Tsikhanouski; then the place depends on the number of tokens bought.",
+"Die ersten Plätze sind den Anführern vorbehalten: Tichanowskaja, Latuschko, Ryschitschenko, Tichanowski; danach hängt der Platz von der Zahl der gekauften Token ab."
 ],
 [
 "Подробное описание появится позже.",

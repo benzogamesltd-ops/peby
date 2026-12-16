@@ -1,0 +1,50 @@
+{
+ "ryzhik": {
+  "photo": "https://cdn1.belaruscabinet.org/person/alisa-ryzycenka.jpg",
+  "photoSrc": "https://belaruscabinet.org/alisa-ryzycenka-bijahrafija"
+ },
+ "tiha": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sviatlana%20Tsikhanouskaya%2C%202020.jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Sviatlana_Tsikhanouskaya,_2020.jpg"
+ },
+ "latka": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pavel_Latushko.png",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Pavel_Latushko.png"
+ },
+ "tapok": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Сергей_Леонидович_Тихановский.png",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Сергей_Леонидович_Тихановский.png"
+ },
+ "bobr": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Бабарико_Виктор_Дмитриевич.jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Бабарико_Виктор_Дмитриевич.jpg"
+ },
+ "kolo": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Maria_Kolesnikova.jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Maria_Kolesnikova.jpg"
+ },
+ "sahar": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Valery_Sakhashchyk_reports_to_the_Coordination_Council_of_Belarus,_Warsaw,_2_August_2023.jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Valery_Sakhashchyk_reports_to_the_Coordination_Council_of_Belarus,_Warsaw,_2_August_2023.jpg"
+ },
+ "guba": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuryj_Hubarevich_(cropped).JPG",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Yuryj_Hubarevich_(cropped).JPG"
+ },
+ "vezha": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ales_Bialiatski_close-up_(cropped).jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Ales_Bialiatski_close-up_(cropped).jpg"
+ },
+ "slovo": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Svetlana_Alexievich_asv2024-01.jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Svetlana_Alexievich_asv2024-01.jpg"
+ },
+ "dub": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mikalai_Statkevich_close-up_(cropped).JPG",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Mikalai_Statkevich_close-up_(cropped).JPG"
+ },
+ "znak": {
+  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Maxim_Znak_(2026).jpg",
+  "photoSrc": "https://commons.wikimedia.org/wiki/File:Maxim_Znak_(2026).jpg"
+ }
+}

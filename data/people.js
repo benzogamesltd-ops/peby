@@ -19,9 +19,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Представительница по экономике и финансам Объединённого переходного кабинета Беларуси.",
   "bio": "Экономистка и политическая активистка. Училась в Белорусском государственном экономическом университете и Венском университете; работала в сфере коммерческой недвижимости, медиа и гражданских инициатив. В публичной работе занимается экономической стратегией и реформами.",
-  "src": "https://belaruscabinet.org/alisa-ryzycenka-bijahrafija",
-  "photo": "https://cdn1.belaruscabinet.org/person/alisa-ryzycenka.jpg",
-  "photoSrc": "https://belaruscabinet.org/alisa-ryzycenka-bijahrafija"
+  "src": "https://belaruscabinet.org/alisa-ryzycenka-bijahrafija"
  },
  {
   "id": "tiha",
@@ -32,9 +30,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Лидер демократических сил Беларуси; глава Объединённого переходного кабинета.",
   "bio": "Белорусская политическая деятельница. Стала широко известна во время президентской кампании 2020 года и последующих протестов. Представляет демократические силы Беларуси на международных площадках.",
-  "src": "https://tsikhanouskaya.org/",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sviatlana%20Tsikhanouskaya%2C%202020.jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Sviatlana_Tsikhanouskaya,_2020.jpg"
+  "src": "https://tsikhanouskaya.org/"
  },
  {
   "id": "latka",
@@ -45,9 +41,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Заместитель главы Объединённого переходного кабинета; дипломат и политик.",
   "bio": "Белорусский политик и дипломат. Ранее занимал государственные должности, работал послом Беларуси во Франции и постоянным представителем при ЮНЕСКО. После 2020 года присоединился к демократическим силам за рубежом.",
-  "src": "https://tsikhanouskaya.org/",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pavel_Latushko.png",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Pavel_Latushko.png"
+  "src": "https://tsikhanouskaya.org/"
  },
  {
   "id": "tapok",
@@ -58,9 +52,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Блогер и общественный деятель.",
   "bio": "Белорусский видеоблогер и общественный деятель. В 2020 году объявил о намерении участвовать в президентской кампании; был задержан в мае 2020 года. Биографические и правовые сведения на странице требуют периодического обновления.",
-  "src": "https://commons.wikimedia.org/wiki/File:Сергей_Леонидович_Тихановский.png",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Сергей_Леонидович_Тихановский.png",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Сергей_Леонидович_Тихановский.png"
+  "src": "https://commons.wikimedia.org/wiki/File:Сергей_Леонидович_Тихановский.png"
  },
  {
   "id": "bobr",
@@ -71,9 +63,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Банкир, общественный деятель и бывший кандидат в президенты Беларуси.",
   "bio": "Бывший руководитель Белгазпромбанка. В 2020 году объявил об участии в президентской кампании; его инициативная группа стала одной из заметных кампаний того периода.",
-  "src": "https://commons.wikimedia.org/wiki/File:Бабарико_Виктор_Дмитриевич.jpg",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Бабарико_Виктор_Дмитриевич.jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Бабарико_Виктор_Дмитриевич.jpg"
+  "src": "https://commons.wikimedia.org/wiki/File:Бабарико_Виктор_Дмитриевич.jpg"
  },
  {
   "id": "kolo",
@@ -84,9 +74,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Общественная и политическая деятельница; участница демократического движения.",
   "bio": "Белорусская музыкантка и общественная деятельница. В 2020 году стала одной из ключевых фигур протестного движения и Координационного совета.",
-  "src": "https://commons.wikimedia.org/wiki/File:Maria_Kolesnikova.jpg",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Maria_Kolesnikova.jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Maria_Kolesnikova.jpg"
+  "src": "https://commons.wikimedia.org/wiki/File:Maria_Kolesnikova.jpg"
  },
  {
   "id": "sahar",
@@ -97,9 +85,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Представитель по обороне и национальной безопасности Объединённого переходного кабинета (по публичным материалам 2023 года).",
   "bio": "Белорусский военный и общественный деятель. Публично выступал по вопросам обороны и национальной безопасности; текущий статус должности следует сверять с официальными источниками.",
-  "src": "https://commons.wikimedia.org/wiki/File:Valery_Sakhashchyk_reports_to_the_Coordination_Council_of_Belarus,_Warsaw,_2_August_2023.jpg",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Valery_Sakhashchyk_reports_to_the_Coordination_Council_of_Belarus,_Warsaw,_2_August_2023.jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Valery_Sakhashchyk_reports_to_the_Coordination_Council_of_Belarus,_Warsaw,_2_August_2023.jpg"
+  "src": "https://commons.wikimedia.org/wiki/File:Valery_Sakhashchyk_reports_to_the_Coordination_Council_of_Belarus,_Warsaw,_2_August_2023.jpg"
  },
  {
   "id": "guba",
@@ -110,9 +96,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Белорусский политик; бывший председатель движения «За Свободу».",
   "bio": "Участвовал в белорусской политической и общественной деятельности, выступал за демократические реформы и европейскую интеграцию Беларуси.",
-  "src": "https://www.wikidata.org/wiki/Q47091239",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuryj_Hubarevich_(cropped).JPG",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Yuryj_Hubarevich_(cropped).JPG"
+  "src": "https://www.wikidata.org/wiki/Q47091239"
  },
  {
   "id": "vezha",
@@ -123,9 +107,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Правозащитник, основатель правозащитного центра «Весна», лауреат Нобелевской премии мира 2022 года.",
   "bio": "Белорусский правозащитник и общественный деятель. Много лет занимается документированием нарушений прав человека и поддержкой политических заключённых.",
-  "src": "https://www.nobelprize.org/prizes/peace/2022/bialiatski/facts/",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ales_Bialiatski_close-up_(cropped).jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Ales_Bialiatski_close-up_(cropped).jpg"
+  "src": "https://www.nobelprize.org/prizes/peace/2022/bialiatski/facts/"
  },
  {
   "id": "slovo",
@@ -136,9 +118,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Писательница, лауреат Нобелевской премии по литературе 2015 года.",
   "bio": "Белорусская писательница и журналистка, автор документально-художественных книг о войне, советском опыте и человеческих судьбах.",
-  "src": "https://www.nobelprize.org/prizes/literature/2015/alexievich/facts/",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Svetlana_Alexievich_asv2024-01.jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Svetlana_Alexievich_asv2024-01.jpg"
+  "src": "https://www.nobelprize.org/prizes/literature/2015/alexievich/facts/"
  },
  {
   "id": "dub",
@@ -149,9 +129,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Белорусский политик и общественный деятель.",
   "bio": "Бывший офицер, один из заметных представителей белорусской оппозиции. Участвовал в политических кампаниях и общественных инициативах.",
-  "src": "https://commons.wikimedia.org/wiki/Category:Mikola_Statkevich",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mikalai_Statkevich_close-up_(cropped).JPG",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Mikalai_Statkevich_close-up_(cropped).JPG"
+  "src": "https://commons.wikimedia.org/wiki/Category:Mikola_Statkevich"
  },
  {
   "id": "znak",
@@ -162,9 +140,7 @@ window.BPE_PEOPLE=[
   "dead": 0,
   "role": "Белорусский юрист, общественный деятель и участник Координационного совета.",
   "bio": "Юрист, известный работой в правовой сфере и участием в демократических инициативах Беларуси. В 2020 году был связан с деятельностью Координационного совета.",
-  "src": "https://commons.wikimedia.org/wiki/Category:Maksim_Znak",
-  "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Maxim_Znak_(2026).jpg",
-  "photoSrc": "https://commons.wikimedia.org/wiki/File:Maxim_Znak_(2026).jpg"
+  "src": "https://commons.wikimedia.org/wiki/Category:Maksim_Znak"
  },
  {
   "id": "koval",
