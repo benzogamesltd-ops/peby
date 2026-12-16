@@ -52,3 +52,11 @@ document.addEventListener('DOMContentLoaded',()=>{ring();voteCard();live()});
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#bgr');const h=document.getElementById('hdr');if(!h)return;
  if(b){const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)}
  else if(h.classList.contains('open')&&ev.target.closest&&ev.target.closest('.links a')){h.classList.remove('open')}});
+
+/* группы людей, избранное, поделиться */
+(()=>{const B=window.BPE;if(!B)return;
+B.GN={lead:'Лидеры',cab:'Кабинет и Офис',cc:'Координационный совет',pol:'Политики и кандидаты',hr:'Правозащита и медиа',pub:'Общество',mem:'Мемориал'};
+const K='bpe_fav_v1',rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}};
+B.favs=rd;B.isFav=id=>rd().includes(id);
+B.toggleFav=id=>{let a=rd();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}document.dispatchEvent(new Event('bpefav'));return a.includes(id)};
+})();

@@ -16,13 +16,14 @@
 <aside><div class="tix" id="tix"></div></aside></div>
 <section class="sec" style="margin-top:20px"><h2 style="font-size:28px;margin-bottom:6px">Одеть политика</h2><p class="mut" style="margin:0 0 18px">Предметы открываются по числу ваших токенов: от 1 до 10. Выберите предмет и подвигайте ползунки. Одежда видна только вам.</p>
  <div class="dress"><div class="pic" id="pic"></div><div><div class="items" id="items"></div><div class="sl" id="ctl" style="display:none"><label>Влево/вправо <input type="range" id="cx" min="0" max="100"></label><label>Вверх/вниз <input type="range" id="cy" min="0" max="100"></label><label>Размер <input type="range" id="cs" min="40" max="220"></label><button class="btn o sm" id="rm">Снять предмет</button></div><button class="btn o sm" id="clr" style="margin-top:12px">Снять всё</button></div></div></section>
+<section class="sec" id="pnS"><h2 style="font-size:28px;margin-bottom:10px">Новости о человеке</h2><div class="pn" id="pn"></div><div class="pls" id="pls"></div></section>
 <section class="sec"><h2 style="font-size:28px;margin-bottom:10px">Последние сделки</h2><div class="feed" id="feed"></div></section>
 </main>
 <footer class="ft"><div class="wrap"><p>Демо с виртуальной валютой: деньги не списываются, токен не является ценной бумагой или криптоактивом. Сведения о человеке — по открытым источникам и требуют проверки.</p></div></footer>
-<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/coins.js"></script><script src="/data/bios.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
+<script src="/config.js"></script><script src="/data/people.js"></script><script src="/data/coins.js"></script><script src="/data/bios.js"></script><script src="/data/news.js"></script><script src="/core.js"></script><script src="/extras.js"></script>
 <script>
 BPE.header('m');
-const GN={dem:'Демократические силы',cab:'Кабинет и Офис',pub:'Общество',mem:'Мемориал'};
+const GN=BPE.GN;
 const id=new URLSearchParams(location.search).get('id')||'tiha',p=BPE.BY[id]||BPE.BY.tiha,ID=p.id,$=i=>document.getElementById(i);
 document.title=p.tok+' — Политическая биржа Беларуси';
 const ITEMS=[
@@ -54,9 +55,14 @@ const ITEMS=[
 let rng='all',tab='buy',sel=null;
 const D=()=>{const S=BPE.S(),u=S.me||'_';S.dress[u]=S.dress[u]||{};return S.dress[u][ID]=S.dress[u][ID]||[]};
 function head(){$('avBig').innerHTML=BPE.av(p,'big');$('tok').textContent=p.tok+(p.dead?' †':'');$('real').textContent=p.real;
- $('bd').innerHTML=`<span class="bdg r">${GN[p.grp]}</span>`+(p.dead?'<span class="bdg">Мемориальный токен</span>':'');
+ $('bd').innerHTML=`<span class="bdg r">${GN[p.grp]}</span>`+(p.dead?'<span class="bdg">Мемориальный токен</span>':'')+`<button class="bdg act ${BPE.isFav(ID)?'on':''}" id="fvb">${BPE.isFav(ID)?'★ <span>В избранном</span>':'☆ <span>В избранное</span>'}</button><button class="bdg act" id="shb"><span>Поделиться</span></button>`;pnews();
  const bi=(p.role?`<p translate="no" style="margin:0 0 8px"><b>${BPE.esc(p.role)}</b></p>`:'')+(()=>{const d=p.bio||(window.BPE_BIO||{})[ID];return d?`<p translate="no" style="margin:0 0 8px">${BPE.esc(d)}</p>`:'<p class="mut" style="margin:0 0 8px">Подробное описание появится позже.</p>'})();
  $('about').innerHTML=bi+(p.src?`<p><a href="${p.src}" target="_blank" rel="noopener" style="color:#C8102E;text-decoration:underline">Источник</a></p>`:'<p class="mut">Источник уточняется — сведения требуют проверки.</p>')+(p.photoSrc?`<p class="mut" style="font-size:13px">Фото: <a href="${p.photoSrc}" target="_blank" rel="noopener" style="text-decoration:underline">источник и лицензия</a></p>`:'')}
+function pnews(){const L=window.BPE_LANG||'ru',td=new Date().toISOString().slice(0,10),BEM='студзеня лютага сакавіка красавіка траўня чэрвеня ліпеня жніўня верасня кастрычніка лістапада снежня'.split(' '),fd=d=>{const[y,m,dd]=d.split('-').map(Number);return L==='be'?dd+' '+BEM[m-1]+' '+y:new Date(d+'T12:00:00').toLocaleDateString(window.BPE_LOC||'ru-RU',{day:'numeric',month:'long',year:'numeric'})};
+ const a=(window.BPE_NEWS||[]).filter(n=>n.d<=td&&(n.p||[]).includes(ID)).sort((x,y)=>y.d.localeCompare(x.d));
+ $('pn').innerHTML=a.length?a.map(n=>`<a class="nc" href="${n.u}" target="_blank" rel="noopener"><time>${fd(n.d)}</time><b>${BPE.esc(n.t[L]||n.t.ru)}</b><span>${BPE.esc(n.src)}</span></a>`).join(''):'<p class="mut">Пока в нашей ленте нет новостей об этом человеке.</p>';
+ const q=encodeURIComponent(p.real);$('pls').innerHTML=`<span class="mut">Искать новости:</span><a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener">Google News</a><a href="https://www.bing.com/news/search?q=${q}" target="_blank" rel="noopener">Bing News</a>`}
+document.addEventListener('click',e=>{const f=e.target.closest('#fvb');if(f){BPE.toggleFav(ID);head();return}const s=e.target.closest('#shb');if(s){const u=location.href,d={title:p.tok+' — Политическая биржа Беларуси',url:u};if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{s.firstChild.textContent='Ссылка скопирована'}).catch(()=>{})}});
 function stats(){const s=BPE.sold(ID),rk=BPE.rank().findIndex(x=>x.id===ID)+1;$('price').textContent=BPE.money(BPE.price(ID));$('pchg').innerHTML=BPE.chg(BPE.change(ID))+' <span class="mut">за 24 часа</span>';
  $('kv').innerHTML=`<div><small>Место в рейтинге</small><b>${rk} из ${BPE.PEOPLE.length}</b></div><div><small>Куплено</small><b>${BPE.n0(s)}</b></div><div><small>Осталось</small><b>${BPE.n0(BPE.left(ID))}</b></div><div><small>У вас</small><b>${BPE.n0(BPE.hold(ID))}</b></div>`;BPE.chart($('ch'),ID,rng)}
 $('rg').onclick=e=>{const b=e.target.closest('button');if(!b)return;rng=b.dataset.r;document.querySelectorAll('#rg button').forEach(x=>x.classList.toggle('on',x===b));BPE.chart($('ch'),ID,rng)};

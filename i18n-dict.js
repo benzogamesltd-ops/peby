@@ -2129,6 +2129,174 @@ window.BPE_DICT=[
 "Ein Teilnehmer kaufte"
 ],
 [
+"Лидеры",
+"Лідери",
+"Лідэры",
+"Liderzy",
+"Leaders",
+"Anführer"
+],
+[
+"Координационный совет",
+"Координаційна рада",
+"Каардынацыйная рада",
+"Rada Koordynacyjna",
+"Coordination Council",
+"Koordinierungsrat"
+],
+[
+"Политики и кандидаты",
+"Політики й кандидати",
+"Палітыкі і кандыдаты",
+"Politycy i kandydaci",
+"Politicians and candidates",
+"Politiker und Kandidaten"
+],
+[
+"Правозащита и медиа",
+"Правозахист і медіа",
+"Праваабарона і медыя",
+"Obrońcy praw i media",
+"Human rights and media",
+"Menschenrechte und Medien"
+],
+[
+"Избранное",
+"Обране",
+"Абранае",
+"Ulubione",
+"Favorites",
+"Favoriten"
+],
+[
+"В избранное",
+"В обране",
+"У абранае",
+"Do ulubionych",
+"Add to favorites",
+"Zu Favoriten"
+],
+[
+"В избранном",
+"В обраному",
+"У абраным",
+"W ulubionych",
+"In favorites",
+"In Favoriten"
+],
+[
+"Поделиться",
+"Поділитися",
+"Падзяліцца",
+"Udostępnij",
+"Share",
+"Teilen"
+],
+[
+"Ссылка скопирована",
+"Посилання скопійовано",
+"Спасылка скапіравана",
+"Link skopiowany",
+"Link copied",
+"Link kopiert"
+],
+[
+"Новости о человеке",
+"Новини про людину",
+"Навіны пра чалавека",
+"Wiadomości o osobie",
+"News about this person",
+"Nachrichten zu dieser Person"
+],
+[
+"Искать новости:",
+"Шукати новини:",
+"Шукаць навіны:",
+"Szukaj wiadomości:",
+"Search news:",
+"Nachrichten suchen:"
+],
+[
+"Пока в нашей ленте нет новостей об этом человеке.",
+"Поки в нашій стрічці немає новин про цю людину.",
+"Пакуль у нашай стужцы няма навін пра гэтага чалавека.",
+"W naszym kanale nie ma jeszcze wiadomości o tej osobie.",
+"No news about this person in our feed yet.",
+"In unserem Feed gibt es noch keine Nachrichten zu dieser Person."
+],
+[
+"Кандидаты",
+"Кандидати",
+"Кандыдаты",
+"Kandydaci",
+"Candidates",
+"Kandidaten"
+],
+[
+"Голосование за законы, инициативы и кандидатов",
+"Голосування за закони, ініціативи та кандидатів",
+"Галасаванне за законы, ініцыятывы і кандыдатаў",
+"Głosowanie nad ustawami, inicjatywami i kandydatami",
+"Voting on laws, initiatives and candidates",
+"Abstimmung über Gesetze, Initiativen und Kandidaten"
+],
+[
+"Кого вы хотели бы видеть единым кандидатом демократических сил?",
+"Кого ви хотіли б бачити єдиним кандидатом демократичних сил?",
+"Каго вы хацелі б бачыць адзіным кандыдатам дэмакратычных сіл?",
+"Kogo chcielibyście widzieć jako wspólnego kandydata sił demokratycznych?",
+"Whom would you like to see as the single candidate of the democratic forces?",
+"Wen würden Sie gern als gemeinsamen Kandidaten der demokratischen Kräfte sehen?"
+],
+[
+"Один голос на участника, его можно переголосовать. Голос анонимный: имя не показывается в результатах.",
+"Один голос на учасника, його можна змінити. Голос анонімний: ім'я не показується в результатах.",
+"Адзін голас на ўдзельніка, яго можна змяніць. Голас ананімны: імя не паказваецца ў выніках.",
+"Jeden głos na uczestnika, można go zmienić. Głos jest anonimowy: imię nie jest pokazywane w wynikach.",
+"One vote per participant, and you can change it. The vote is anonymous: your name is not shown in the results.",
+"Eine Stimme pro Teilnehmer, sie lässt sich ändern. Die Stimme ist anonym: Dein Name wird in den Ergebnissen nicht angezeigt."
+],
+[
+"Голосовать",
+"Голосувати",
+"Галасаваць",
+"Głosuj",
+"Vote",
+"Abstimmen"
+],
+[
+"Переголосовать",
+"Переголосувати",
+"Перагаласаваць",
+"Zmień głos",
+"Change vote",
+"Stimme ändern"
+],
+[
+"Ваш голос",
+"Ваш голос",
+"Ваш голас",
+"Twój głos",
+"Your vote",
+"Deine Stimme"
+],
+[
+"Никого не найдено.",
+"Нікого не знайдено.",
+"Нікога не знойдзена.",
+"Nikogo nie znaleziono.",
+"Nobody found.",
+"Niemand gefunden."
+],
+[
+"Опрос по кандидатам не означает выдвижения или поддержки со стороны самих людей.",
+"Опитування за кандидатів не означає висування чи підтримки з боку самих людей.",
+"Апытанне па кандыдатах не азначае вылучэння ці падтрымкі з боку саміх людзей.",
+"Ankieta o kandydatach nie oznacza nominacji ani poparcia ze strony samych osób.",
+"The candidate poll does not mean nomination or endorsement by the people themselves.",
+"Die Kandidaten-Umfrage bedeutet keine Nominierung oder Unterstützung durch die Personen selbst."
+],
+[
 "Проект Закона Республики Беларусь «О прокуратуре»",
 "Проєкт Закону Республіки Білорусь «Про прокуратуру»",
 "Праект Закона Рэспублікі Беларусь «Аб пракуратуры»",

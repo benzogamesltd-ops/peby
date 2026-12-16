@@ -63,3 +63,22 @@ header.top.open .bm i:nth-child(1){transform:translateY(7px) rotate(45deg)}heade
 .nc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(122,15,36,.12)}
 .nc time{font-size:12px;font-weight:800;color:var(--mut)}.nc b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;line-height:1.35}.nc span{font-size:14px;color:#4a444d;line-height:1.5}
 @media(max-width:900px){.nb{grid-template-columns:1fr}}
+
+/* заглушка без фото: силуэт */
+.av{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23FAEEF0%22/%3E%3Ccircle cx=%2224%22 cy=%2218%22 r=%228%22 fill=%22%23E6BEC5%22/%3E%3Cpath d=%22M7 48c0-11 7-17 17-17s17 6 17 17z%22 fill=%22%23E6BEC5%22/%3E%3C/svg%3E") center/cover #FAEEF0}
+/* избранное */
+.fv{margin-left:8px;cursor:pointer;color:#D9CDCF;font-size:19px;line-height:1;font-style:normal;user-select:none}.fv:hover{color:#C8A04A}.fv.on{color:#C8A04A}
+.fl button small{opacity:.7;margin-left:5px;font-weight:600}
+.bdg.act{cursor:pointer;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700}.bdg.act.on{background:#FFF6DD;border-color:#E3C471;color:#7A5A12}
+/* новости о человеке */
+.pn{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}.pls a{color:#C8102E;text-decoration:underline;font-weight:700}
+/* кандидаты */
+.cdg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cd{display:grid;grid-template-columns:46px 1fr;gap:8px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.cd.me{border-color:var(--red);box-shadow:0 0 0 2px rgba(200,16,46,.12)}
+.cd b{display:block}.cd small{display:block;color:var(--mut,#6b6366)}
+.cd .vbar,.cd .vm,.cd .btn{grid-column:1/-1}.cd .btn{padding:9px 14px;font-size:14px}
+@media(max-width:900px){.cdg{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.cdg{grid-template-columns:1fr}}
+
+.row .tn{display:flex;align-items:center}.row .tn .fv{margin-left:auto;padding:0 10px}
