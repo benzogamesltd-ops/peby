@@ -1,0 +1,10 @@
+/* Лента новостей: data/news.js, одна запись в день, шесть языков. Рядом люди из новости и живая цена их токенов */
+import { S, T, $, on, call, BY, esc, nm, url, logo, lpx, lch, bind, dday, now, LANG } from './core.js';
+import './shell.js';
+const d0 = new Date(now()).toISOString().slice(0, 10), all = (window.BPE_NEWS || []).filter(n => n.d <= d0).sort((a, b) => b.d.localeCompare(a.d)), who = new URLSearchParams(location.search).get('p'), l = who && BY[who] ? all.filter(n => (n.p || []).includes(who)) : all; let shown = 12; const at = l.findIndex(n => '#' + n.d === location.hash); if (at >= shown) shown = at + 3;
+function draw() {
+  $('#app').innerHTML = (who && BY[who] ? `<p style="padding:6px 0 0">${T('Показаны новости о человеке: {n}.', { n: esc(nm(BY[who])) })} <a class="lnk" href="news">${T('Все новости')}</a></p>` : '') + l.slice(0, shown).map(n => { const p = (n.p || []).filter(i => BY[i]); return `<article class="art" id="${n.d}"><time datetime="${n.d}">${dday(n.d + 'T12:00:00')}</time><div><h2>${esc(n.t[LANG] || n.t.ru)}</h2><p>${esc(n.b[LANG] || n.b.ru)}</p><p style="margin-top:8px"><a class="lnk" href="${esc(n.u)}" target="_blank" rel="noopener">${T('Источник')}: ${esc(n.src)}</a></p>${p.length ? `<div class="pp">${p.map(i => `<a href="${url(i)}">${logo(i, 28)}<b>${esc(nm(BY[i]))}</b><span class="num">${lpx(i)} ${lch(i)}</span></a>`).join('')}</div>` : ''}</div></article>`; }).join('') + (shown < l.length ? `<p style="text-align:center;padding:24px"><button class="btn o" id="more">${T('Показать ещё')}</button></p>` : '') || `<p class="empty">${T('Новостей пока нет.')}</p>`; bind();
+  const m = $('#more'); if (m) m.onclick = () => { shown += 12; draw(); };
+}
+draw(); if (at >= 0) document.getElementById(l[at].d)?.scrollIntoView();
+let done = 0; const quest = () => { const q = S.me?.day; if (S.live && S.me && !done && !(q && q.f & 4)) { done = 1; call('read').catch(() => done = 0); } }; on('ready', () => { bind(); quest(); }); on('me', () => { if (S.live) setTimeout(quest, 1500); });

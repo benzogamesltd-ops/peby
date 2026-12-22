@@ -1,7 +1,7 @@
 {
   "name": "Политическая биржа Беларуси",
   "short_name": "Биржа",
-  "description": "Токены политиков, рейтинг популярности и голосование",
+  "description": "Общий рынок из 92 токенов белорусских политиков и общественных деятелей. Все деньги игровые.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -16,6 +16,22 @@
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "lang": "ru",
+  "shortcuts": [
+    {
+      "name": "Торги",
+      "url": "/token"
+    },
+    {
+      "name": "Портфель",
+      "url": "/portfolio"
+    },
+    {
+      "name": "Арена",
+      "url": "/arena"
     }
   ]
 }

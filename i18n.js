@@ -1,55 +1,34 @@
-/* Языки интерфейса: ru, uk, be, pl, en, de. Русский текст в коде — ключ словаря (i18n-dict.js);
-   текст на странице подменяется на лету, в том числе для динамически созданных элементов.
-   Элементы с translate="no" не переводятся (описания людей, названия токенов в карточках). */
-(()=>{
-const LANGS=[['ru','Русский'],['uk','Українська'],['be','Беларуская'],['pl','Polski'],['en','English'],['de','Deutsch']];
-let lang='ru';try{lang=localStorage.getItem('bpe_lang')||'ru'}catch(e){}
-if(!LANGS.some(l=>l[0]===lang))lang='ru';
-const LOC={ru:'ru-RU',uk:'uk-UA',be:'be-BY',pl:'pl-PL',en:'en-GB',de:'de-DE'};
-window.BPE_LANG=lang;window.BPE_LOC=LOC[lang];document.documentElement.lang=lang;
-const idx=LANGS.findIndex(l=>l[0]===lang),CY=/[А-Яа-яЁё]/;
-let re=null;const map={};
-const RULES={
- 'rank':[/^(\s*)(\d+) место(\s*)$/,{uk:'$2 місце',be:'$2 месца',pl:'Miejsce $2',en:'Rank $2',de:'Platz $2'}],
- 'of':[/^(\s*)(\d+) из (\d+)(\s*)$/,{uk:'$2 з $3',be:'$2 з $3',pl:'$2 z $3',en:'$2 of $3',de:'$2 von $3'}]};
-if(idx>0&&window.BPE_DICT){
- const rows=window.BPE_DICT.slice().sort((a,b)=>b[0].length-a[0].length);
- rows.forEach(r=>{if(r[idx])map[r[0]]=r[idx]});
- const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- re=new RegExp('(?<![А-Яа-яЁё])(?:'+rows.map(r=>esc(r[0])).join('|')+')(?![А-Яа-яЁё])','g');
-}
-function tr(s){
- if(!re||!CY.test(s))return s;
- for(const k in RULES){const [rx,t]=RULES[k];if(rx.test(s))return s.replace(rx,(m,a,b,c,d)=>{const x=t[lang];return x.replace('$2',b).replace('$3',c||'')})}
- return s.replace(re,m=>map[m]||m);
-}
-window.BPE_T=tr;
-const done=new WeakMap(),ATTR=['placeholder','title','aria-label','alt','content'];
-const skip=n=>{for(let e=n.nodeType===1?n:n.parentElement;e;e=e.parentElement){if(e.nodeName==='SCRIPT'||e.nodeName==='STYLE'||e.getAttribute('translate')==='no')return true}return false};
-function walk(n){
- if(!re)return;
- if(n.nodeType===3){if(done.get(n)===n.nodeValue||skip(n))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;done.set(n,n.nodeValue);return}
- if(n.nodeType!==1||n.nodeName==='SCRIPT'||n.nodeName==='STYLE'||n.getAttribute('translate')==='no')return;
- ATTR.forEach(a=>{if(n.hasAttribute&&n.hasAttribute(a)&&(a!=='content'||n.nodeName==='META')){const o=n.getAttribute(a);const v=tr(o);if(v!==o)n.setAttribute(a,v)}});
- n.childNodes.forEach(walk);
-}
-function switcher(){
- const t=document.querySelector('#hdr .tools');if(!t||t.querySelector('#lg'))return;
- const s=document.createElement('select');s.id='lg';s.className='chip';s.setAttribute('aria-label','Language');s.setAttribute('translate','no');
- s.innerHTML=LANGS.map(l=>`<option value="${l[0]}"${l[0]===lang?' selected':''}>${l[1]}</option>`).join('');
- s.onchange=()=>{try{localStorage.setItem('bpe_lang',s.value)}catch(e){}location.reload()};
- t.insertBefore(s,t.firstChild);
-}
-function pass(){walk(document.documentElement);if(re){const o=document.title,v=tr(o);if(v!==o)document.title=v}switcher()}
-const mo=new MutationObserver(recs=>{
- for(const r of recs){
-  if(r.type==='childList')r.addedNodes.forEach(walk);
-  else if(r.type==='characterData')walk(r.target);
-  else if(r.type==='attributes')walk(r.target);
- }
- switcher();
-});
-mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
-document.addEventListener('DOMContentLoaded',pass);
-addEventListener('load',pass);
+/* Язык, тема и перевод. Подключается первым, до отрисовки.
+   Ключ словаря: русский текст. Файлы lang/<код>.js собираются из tools/strings.json командой node tools/build-lang.mjs.
+   Текст, который рисуют скрипты, переводит функция BPE_T; статичный текст страниц подменяется здесь один раз при загрузке. */
+(() => {
+  const LANGS = [['ru', 'Русский'], ['uk', 'Українська'], ['be', 'Беларуская'], ['pl', 'Polski'], ['en', 'English'], ['de', 'Deutsch']];
+  const LOC = { ru: 'ru-RU', uk: 'uk-UA', be: 'be-BY', pl: 'pl-PL', en: 'en-GB', de: 'de-DE' }, de = document.documentElement;
+  let lang = 'ru', theme = 'light';
+  try { lang = localStorage.getItem('bpe_lang') || 'ru'; theme = localStorage.getItem('bpe_theme') || 'light'; } catch { /* хранилище закрыто */ }
+  if (!LOC[lang]) lang = 'ru';
+  Object.assign(window, { BPE_LANG: lang, BPE_LOC: LOC[lang], BPE_LANGS: LANGS, BPE_L: {} });
+  de.lang = lang; de.dataset.theme = theme === 'night' ? 'night' : 'light';
+  if (lang !== 'ru') { de.classList.add('wait'); document.write('<script src="/lang/' + lang + '.js"><\/script>'); setTimeout(() => de.classList.remove('wait'), 2500); }
+
+  const fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m) : s;
+  const miss = window.BPE_MISS = new Set();
+  window.BPE_T = (s, v) => { const L = window.BPE_L; if (lang !== 'ru' && !(s in L)) miss.add(s); return fill(L[s] || s, v); };
+
+  const CY = /[А-Яа-яЁёЎўІі]/, ATTR = ['placeholder', 'title', 'aria-label', 'alt']; let re = null;
+  function tr(s) {
+    if (!CY.test(s)) return s; const L = window.BPE_L, k = s.trim().replace(/\s+/g, ' ');
+    if (L[k]) return s.replace(/\S[\s\S]*\S|\S/, () => L[k]);
+    if (!re) re = new RegExp('(?<![А-Яа-яЁё])(?:' + Object.keys(L).filter(x => x.length < 45 && !x.includes('{')).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![А-Яа-яЁё])', 'g');
+    const o = s.replace(re, m => L[m] || m); if (CY.test(k) && o === s) miss.add('≈' + k); return o;
+  }
+  function walk(n) {
+    if (n.nodeType === 3) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
+    if (n.nodeType !== 1 || n.nodeName === 'SCRIPT' || n.nodeName === 'STYLE' || n.getAttribute('translate') === 'no') return;
+    for (const a of ATTR) if (n.hasAttribute(a)) { const v = n.getAttribute(a), t = tr(v); if (t !== v) n.setAttribute(a, t); }
+    n.childNodes.forEach(walk);
+  }
+  /* data-tr: статичный текст внутри блока translate="no", который рисуют скрипты */
+  /* состояние interactive наступает до запуска модулей, поэтому то, что рисуют они, сюда не попадает */
+  document.addEventListener('readystatechange', () => { if (document.readyState !== 'interactive') return; if (lang !== 'ru') { walk(de); document.querySelectorAll('[data-tr]').forEach(walk); } de.classList.remove('wait'); });
 })();

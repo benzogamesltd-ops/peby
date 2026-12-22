@@ -1,5 +1,15 @@
 {
   "name": "peby",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./", "not_found_handling": "404-page" }
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Одна биржа на всех: состояние и база живут в Durable Object
+  "durable_objects": { "bindings": [{ "name": "EX", "class_name": "Exchange" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Exchange"] }],
+  // Журналы запросов намеренно выключены: в них попадали бы IP-адреса посетителей
+  "observability": { "enabled": false }
 }

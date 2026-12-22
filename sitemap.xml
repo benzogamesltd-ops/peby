@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-DOMAIN.example/</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/token</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/traders</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/arena</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/vote</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/news</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/how</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/privacy</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/terms</loc></url>
+  <url><loc>https://peby.benzogamesltd.workers.dev/legal</loc></url>
 </urlset>
