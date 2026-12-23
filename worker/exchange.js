@@ -30,7 +30,8 @@ export class Exchange extends DurableObject {
     const c = this.core; let t = c.nextPlan; if (c.books.some(b => b.b.length || b.a.length) || c.gd.some(g => g.size)) t = Math.min(t, Date.now() + 6e5);
     if (t < Infinity) this.ctx.storage.setAlarm(Math.max(Date.now() + 1000, t));
   }
-  async alarm() { this.core.advance(); this.core.save(true); if (!this.timer) this.wake(); }
+  async alarm() { this.night(); }
+  night() { this.core.advance(); this.core.save(true); if (!this.timer) this.wake(); }   // зовут будильник и ночное расписание из wrangler.jsonc
 
   async fetch(req) {
     const u = new URL(req.url), c = this.core;
