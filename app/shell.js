@@ -116,12 +116,20 @@ const setLang = v => { ls.set('bpe_lang', v); location.reload(); };
 /* ---------- шапка, меню, подвал ---------- */
 const NAV = [['home', './', 'Рынок', 'market'], ['trade', 'token', 'Торги', 'trade'], ['traders', 'traders', 'Трейдеры', 'people'], ['arena', 'arena', 'Арена', 'arena'], ['folio', 'portfolio', 'Портфель', 'wallet']], MORE = [['vote', 'vote', 'Голосование'], ['news', 'news', 'Новости']];
 const page = document.body.dataset.page, last = () => { const t = ls.get('bpe_last'); return 'token?s=' + (t && BY[t] ? BY[t].tok : 'TIKH'); };
-const MARK = '<svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#C8102E" d="M13 0h4v2h2v2h2v2h2v2h2v2h2v3h2v4h-2v3h-2v2h-2v2h-2v2h-2v2h-2v2h-4v-2h-2v-2H9v-2H7v-2H5v-2H3v-3H1v-4h2v-3h2V8h2V6h2V4h2V2h2z"/><path fill="#fff" d="M13.5 7h3v2h2v2h2v2h2v4h-2v2h-2v2h-2v2h-3v-2h-2v-2h-2v-2h-2v-4h2v-2h2V9h2z"/><path fill="#C8102E" d="M14 12h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>';
+/* Знак биржи: медаль с цаплей, на обороте Погоня. Исходники модели лежат в tools/heron */
+const MARK = '<span class="her" aria-hidden="true"><img src="/icons/heron.webp" width="88" height="64" alt=""></span>';
+let turning = false;
+async function turn() {                                    // один оборот медали; кадры загружаются только перед первым оборотом
+  if (turning || matchMedia('(prefers-reduced-motion:reduce)').matches) return; turning = true;
+  try { const im = new Image(); im.src = '/icons/heron-spin.webp'; await im.decode(); } catch { turning = false; return; }
+  const h = $('#hdr .her'); if (!h) { turning = false; return; } const i = document.createElement('i'), end = () => { h.classList.remove('go'); i.remove(); turning = false; }; h.append(i); h.classList.add('go'); i.onanimationend = end; setTimeout(() => turning && end(), 2500);
+}
 function head() {
   const h = $('#hdr'), me = S.me, eq = me ? worth(me) : 0, un = me ? me.nt.filter(x => x[0] > (me.ns || 0)).length : 0, nav = NAV.map(([k, u, n]) => `<a href="${k === 'trade' ? last() : u}" class="${k === page ? 'on' : ''}">${T(n)}</a>`).join('') + MORE.map(([k, u, n]) => `<a href="${u}" class="${k === page ? 'on' : ''}">${T(n)}</a>`).join('');
-  h.innerHTML = `<div class="orn"></div><div class="wrap hd"><a class="logo" href="./" aria-label="${T('Политическая биржа Беларуси')}">${MARK}<span>${T('Политическая биржа')}<small>${T('Беларуси')}</small></span></a><nav class="nav" aria-label="${T('Разделы')}">${nav}</nav>
+  h.innerHTML = `<div class="orn"></div><div class="wrap hd"><a class="logo" href="./" aria-label="${T('Политическая биржа Беларуси')}">${MARK}<span class="nm">${T('Политическая биржа')}<small>${T('Беларуси')}</small></span></a><nav class="nav" aria-label="${T('Разделы')}">${nav}</nav>
    <button class="ib" id="h-s" aria-label="${T('Поиск')}">${ic('search')}</button><button class="ib only-d" id="h-t" aria-label="${T('Ночная тема «Бордо»')}">${ic(document.documentElement.dataset.theme === 'night' ? 'sun' : 'moon')}</button><select class="lang only-d" id="h-l" aria-label="${T('Язык')}">${window.BPE_LANGS.map(([k, n]) => `<option value="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select>
    ${me ? `<button class="ib" id="h-b" aria-label="${T('Уведомления')}">${ic('bell')}${un ? `<span class="dot">${un > 9 ? '9+' : un}</span>` : ''}</button><a class="bal" href="portfolio"><span id="h-e">${tal(eq)}</span><small id="h-r" class="${cls(eq / me.base - 1)}">${pct(eq / me.base - 1)}</small></a>` : `<button class="btn s" id="h-o">${T('Открыть счёт')}</button>`}<button class="ib" id="h-g" aria-label="${T('Настройки')}">${ic('gear')}</button></div>`;
+  $('.logo', h).onpointerenter = e => { if (e.pointerType === 'mouse') turn(); };
   $('#h-s').onclick = search; $('#h-t').onclick = () => setTheme(document.documentElement.dataset.theme === 'night' ? 'light' : 'night'); $('#h-l').onchange = e => setLang(e.target.value); $('#h-g').onclick = settings; if (me) $('#h-b').onclick = bell; else $('#h-o').onclick = () => openAcc();
 }
 const tick = () => { const me = S.me, e = $('#h-e'); if (!me || !e) return; const v = worth(me), r = $('#h-r'), k = v / me.base - 1; e.textContent = tal(v); r.textContent = pct(k); r.className = cls(k); };
@@ -132,7 +140,8 @@ function frame() {
   const f = $('#ftr'); if (f) f.innerHTML = `<div class="wrap"><p><b>${T('Все деньги здесь игровые.')}</b> ${T('Талеры и токены нельзя купить за деньги или вывести. Это не ценные бумаги, не криптоактивы и не предложение инвестировать.')}</p><p>${T('Цены двигают сделки участников и роботы биржи. Цена и место в рейтинге не означают оценку человека или уровень доверия к нему.')} ${T('Люди показаны по открытым источникам. Они не участвуют в проекте и не получают от него денег.')}</p><nav>${[['how', 'Как устроена биржа'], ['vote', 'Голосование'], ['news', 'Новости'], ['privacy', 'Конфиденциальность'], ['privacy#by', 'Если вы в Беларуси'], ['terms', 'Условия'], ['legal', 'Юридические аспекты'], ['/api/status', 'Состояние биржи']].map(([u, n]) => `<a href="${u}">${T(n)}</a>`).join('')}<a href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</a></nav></div>`;
   head();
 }
-frame(); on('me', ({ me, was }) => { head(); if (!me || !was) return; const t0 = was.nt[0]?.[0] || 0, fresh = me.nt.filter(x => x[0] > t0 || (x[0] === t0 && !was.nt.some(y => String(y) === String(x)))).slice(0, 4).reverse(); fresh.forEach(x => { const [t, id] = noteText(x); toast(t, { id }); if (x[1] === 'ach' || x[1] === 'level' || x[1] === 'duel') confetti(); if (x[1] === 'filled' || x[1] === 'tp') clink(); }); });
+frame(); if (page === 'home') setTimeout(() => $('.md') || turn(), 1600);
+on('me', ({ me, was }) => { head(); if (!me || !was) return; const t0 = was.nt[0]?.[0] || 0, fresh = me.nt.filter(x => x[0] > t0 || (x[0] === t0 && !was.nt.some(y => String(y) === String(x)))).slice(0, 4).reverse(); fresh.forEach(x => { const [t, id] = noteText(x); toast(t, { id }); if (x[1] === 'ach' || x[1] === 'level' || x[1] === 'duel') confetti(); if (x[1] === 'filled' || x[1] === 'tp') clink(); }); });
 on('tick', tick); on('off', v => $('#off').hidden = !v); on('lost', () => toast(T('Счёт с этим ключом не найден. Откройте новый.'), { er: 1 })); on('ready', head);
 
 /* ---------- подарок по ссылке ---------- */
@@ -143,7 +152,7 @@ on('me', ({ me, was }) => { const c = ls.get('bpe_gift'); if (me && !was && c) {
 
 /* ---------- ценовые сигналы: хранятся в браузере, работают, пока сайт открыт ---------- */
 export const alerts = () => js('bpe_alerts', []); export const setAlerts = a => ls.set('bpe_alerts', JSON.stringify(a));
-on('tick', () => { const a = alerts(); if (!a.length) return; const keep = a.filter(x => { const p = px(x.s), hit = x.up ? p >= x.p : p <= x.p; if (hit) { const t = T(x.up ? '{t} поднялся до {p}' : '{t} опустился до {p}', { t: tok(x.s), p: p4(p) }); toast(t, { id: x.s }); clink(); try { if (Notification.permission === 'granted') new Notification(T('Политическая биржа'), { body: t, icon: '/icons/icon-192.png' }); } catch { /* уведомления недоступны */ } } return !hit; }); if (keep.length !== a.length) setAlerts(keep); });
+on('tick', () => { const a = alerts(); if (!a.length) return; const keep = a.filter(x => { const p = px(x.s), hit = x.up ? p >= x.p : p <= x.p; if (hit) { const t = T(x.up ? '{t} поднялся до {p}' : '{t} опустился до {p}', { t: tok(x.s), p: p4(p) }); toast(t, { id: x.s }); clink(); try { if (Notification.permission === 'granted') new Notification(T('Политическая биржа'), { body: t, icon: '/icons/heron-192.png' }); } catch { /* уведомления недоступны */ } } return !hit; }); if (keep.length !== a.length) setAlerts(keep); });
 
 /* монеты в списках: плоские, при наведении на строку превращаются в объёмную и крутятся, уходя докручивают оборот */
 export function hoverCoins(root) {

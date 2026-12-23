@@ -37,7 +37,7 @@ export const logo = (id, s = 40) => `<img class="lg" style="--s:${s}px" src="log
 export const photo = (p, s) => p.photo ? `<img class="ph" style="--s:${s}px" src="${esc(p.photo)}" width="${s}" height="${s}" alt="${esc(nm(p))}" loading="lazy" decoding="async">` : '';
 export function coin3d(id, s, spin) {
   const h = Math.max(1.5, s / 18), n = 5; let e = ''; for (let k = 0; k < n; k++) e += `<i class="e" style="--z:${(-h + 2 * h * k / (n - 1)).toFixed(2)}px"></i>`;
-  return `<span class="c3w" style="--s:${s}px;--h:${h.toFixed(2)}px"><span class="c3 ${(window.BPE_COIN || {})[id] || 'red'}${spin ? ' spin' : ''}">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="k"><img src="logos/pahonia.svg" alt=""></span></span></span>`;
+  return `<span class="c3w" style="--s:${s}px;--h:${h.toFixed(2)}px"><span class="c3 ${(window.BPE_COIN || {})[id] || 'red'}${spin ? ' spin' : ''}">${e}<span class="f"><img src="logos/${id}.svg" alt=""></span><span class="k"><img src="logos/pahonia.webp" alt=""></span></span></span>`;
 }
 /* Орнамент-аватар: узор вышивки, который строится из случайного кода счёта */
 export function ava(seed, s = 36) {

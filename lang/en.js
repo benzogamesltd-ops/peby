@@ -814,4 +814,8 @@ window.BPE_L={"Купить":"Buy",
 "Биржа пока не открывает новые счета: все места заняты. Попробуйте позже.":"The exchange is not opening new accounts for now: all places are taken. Try again later.",
 "Счёт, на котором за 30 дней не было ни одной сделки, биржа удаляет сама.":"An account with no trades in 30 days is deleted automatically.",
 "Люди показаны по открытым источникам. Они не участвуют в проекте и не получают от него денег.":"People are shown based on public sources. They do not take part in the project and receive no money from it.",
-"В резервных копиях Cloudflare стёртые данные могут оставаться до 30 дней.":"Erased data may remain in Cloudflare backups for up to 30 days."};
+"В резервных копиях Cloudflare стёртые данные могут оставаться до 30 дней.":"Erased data may remain in Cloudflare backups for up to 30 days.",
+"Почему цапля":"Why a heron",
+"Цапля подолгу стоит неподвижно и бьёт один раз, когда уверена. Хороший трейдер поступает так же.":"A heron stands still for a long time and strikes once, when it is sure. A good trader does the same.",
+"На обороте медали Погоня. Поверните её мышью или пальцем.":"On the back of the medal is the Pahonia. Turn it with your mouse or finger.",
+"Повернуть медаль":"Turn the medal"};

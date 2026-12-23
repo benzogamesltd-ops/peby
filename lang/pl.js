@@ -814,4 +814,8 @@ window.BPE_L={"Купить":"Kup",
 "Биржа пока не открывает новые счета: все места заняты. Попробуйте позже.":"Giełda na razie nie otwiera nowych kont: wszystkie miejsca są zajęte. Spróbuj później.",
 "Счёт, на котором за 30 дней не было ни одной сделки, биржа удаляет сама.":"Konto, na którym przez 30 dni nie było żadnej transakcji, giełda usuwa sama.",
 "Люди показаны по открытым источникам. Они не участвуют в проекте и не получают от него денег.":"Osoby przedstawiono na podstawie otwartych źródeł. Nie uczestniczą w projekcie i nie otrzymują z niego pieniędzy.",
-"В резервных копиях Cloudflare стёртые данные могут оставаться до 30 дней.":"W kopiach zapasowych Cloudflare usunięte dane mogą pozostawać do 30 dni."};
+"В резервных копиях Cloudflare стёртые данные могут оставаться до 30 дней.":"W kopiach zapasowych Cloudflare usunięte dane mogą pozostawać do 30 dni.",
+"Почему цапля":"Dlaczego czapla",
+"Цапля подолгу стоит неподвижно и бьёт один раз, когда уверена. Хороший трейдер поступает так же.":"Czapla długo stoi nieruchomo i uderza raz, kiedy jest pewna. Dobry trader robi tak samo.",
+"На обороте медали Погоня. Поверните её мышью или пальцем.":"Na odwrocie medalu jest Pogoń. Obróć go myszą albo palcem.",
+"Повернуть медаль":"Obróć medal"};

@@ -10,6 +10,7 @@
 - `app/`: страницы в браузере, модули без сборки. `core.js`: связь с биржей, `shell.js`: шапка, окна, вход, `deal.js`: сделки, `trade.js` и `chart.js`: терминал, `ladder.js` и `shared.js`: формулы и правила, общие с сервером.
 - `data/`: люди (`people.js`), имена на других языках (`names.js`), новости (`news.js`), законопроекты (`bills.js`), биографии (`bios.js`).
 - `logos/<id>.svg`: монеты. `photos/<id>.jpg`: фото, если они есть (путь пишется в поле `photo` в `people.js`). Прежние ссылки на фото лежат в `data/photos-removed.json`.
+- Знак биржи: 3D-медаль с цаплей, на обороте Погоня. Картинки `icons/heron*`, `icons/og-heron.jpg` и оборот монет `logos/pahonia.webp` получены из модели в `tools/heron` (пересобрать: `tools/heron/build.sh`).
 - `tools/strings.json`: переводы на шесть языков. После правки: `node tools/build-lang.mjs`. Если менялись `import` в `app/`: `node tools/preload.mjs`.
 - `config.js`: оператор сайта и адрес для обращений, их показывают страницы «Конфиденциальность» и «Условия».
 

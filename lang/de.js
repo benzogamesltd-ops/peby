@@ -814,4 +814,8 @@ window.BPE_L={"Купить":"Kaufen",
 "Биржа пока не открывает новые счета: все места заняты. Попробуйте позже.":"Die Börse eröffnet derzeit keine neuen Konten: Alle Plätze sind belegt. Versuche es später.",
 "Счёт, на котором за 30 дней не было ни одной сделки, биржа удаляет сама.":"Ein Konto ohne einen einzigen Trade in 30 Tagen löscht die Börse selbst.",
 "Люди показаны по открытым источникам. Они не участвуют в проекте и не получают от него денег.":"Die Personen werden nach öffentlichen Quellen gezeigt. Sie sind nicht am Projekt beteiligt und erhalten kein Geld daraus.",
-"В резервных копиях Cloudflare стёртые данные могут оставаться до 30 дней.":"In den Sicherungskopien von Cloudflare können gelöschte Daten bis zu 30 Tage verbleiben."};
+"В резервных копиях Cloudflare стёртые данные могут оставаться до 30 дней.":"In den Sicherungskopien von Cloudflare können gelöschte Daten bis zu 30 Tage verbleiben.",
+"Почему цапля":"Warum ein Reiher",
+"Цапля подолгу стоит неподвижно и бьёт один раз, когда уверена. Хороший трейдер поступает так же.":"Ein Reiher steht lange still und stößt nur einmal zu, wenn er sich sicher ist. Ein guter Trader macht es genauso.",
+"На обороте медали Погоня. Поверните её мышью или пальцем.":"Auf der Rückseite der Medaille ist die Pahonia. Dreh sie mit der Maus oder dem Finger.",
+"Повернуть медаль":"Medaille drehen"};
