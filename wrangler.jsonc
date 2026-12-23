@@ -11,7 +11,7 @@
   "durable_objects": { "bindings": [{ "name": "EX", "class_name": "Exchange" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Exchange"] }],
   // Каждую ночь в 00:05 UTC биржа сама закрывает день
-  "triggers": { "crons": ["5 0 * * *"] },
+  "triggers": { "crons": ["5 0 * * *", "*/5 * * * *"] },
   // Журналы запросов намеренно выключены: в них попадали бы IP-адреса посетителей
   "observability": { "enabled": false }
 }
