@@ -121,7 +121,7 @@ const MARK = '<span class="her" aria-hidden="true"><img src="/icons/heron.webp" 
 let turning = false;
 async function turn() {                                    // один оборот медали; кадры загружаются только перед первым оборотом
   if (turning || matchMedia('(prefers-reduced-motion:reduce)').matches) return; turning = true;
-  try { const im = new Image(); im.src = '/icons/heron-spin.webp'; await im.decode(); } catch { turning = false; return; }
+  try { const im = new Image(); im.src = '/icons/heron-turn.webp'; await im.decode(); } catch { turning = false; return; }
   const h = $('#hdr .her'); if (!h) { turning = false; return; } const i = document.createElement('i'), end = () => { h.classList.remove('go'); i.remove(); turning = false; }; h.append(i); h.classList.add('go'); i.onanimationend = end; setTimeout(() => turning && end(), 2500);
 }
 function head() {

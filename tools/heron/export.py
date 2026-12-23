@@ -15,10 +15,10 @@ F = sorted(glob.glob(O + 'spin/f_*.png'))
 if len(F) == 36:
     s = Image.new('RGBA', (176 * 36, 128))
     for i, f in enumerate(F): s.paste(Image.open(f).convert('RGBA').resize((176, 128), L), (176 * i, 0))
-    s.save(R + 'icons/heron-spin.webp', quality=72, method=6)
+    s.save(R + 'icons/heron-turn.webp', quality=72, method=6)
 F = sorted(glob.glob(O + 'big/f_*.png'))
 if len(F) == 36:
     s = Image.new('RGBA', (440 * 6, 320 * 6))
     for i, f in enumerate(F): s.paste(Image.open(f).convert('RGBA').resize((440, 320), L), (440 * (i % 6), 320 * (i // 6)))
-    s.save(R + 'icons/heron-360.webp', quality=72, method=6)
+    s.save(R + 'icons/heron-round.webp', quality=72, method=6)
 for f in sorted(glob.glob(R + 'icons/*') + [R + 'logos/pahonia.webp']): print(os.path.getsize(f) // 1024, 'КБ', os.path.basename(f))

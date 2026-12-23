@@ -5,7 +5,7 @@ export function medal(el, auto) {
   el.innerHTML = `<button class="md" aria-label="${T('Повернуть медаль')}"><img src="/icons/heron-big.webp" width="440" height="320" alt="" draggable="false"><i></i></button>`;
   const b = el.firstChild, i = b.lastChild; let a = 0, v = 0, raf = 0, load = null, drag = null, moved = false;
   const show = () => { const f = Math.round(mod(a, N)) % N; b.classList.toggle('on', f !== 0); i.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 20}%`; };
-  const ready = () => load ||= (async () => { const im = new Image(); im.src = '/icons/heron-360.webp'; await im.decode(); i.style.backgroundImage = 'url(/icons/heron-360.webp)'; })();
+  const ready = () => load ||= (async () => { const im = new Image(); im.src = '/icons/heron-round.webp'; await im.decode(); i.style.backgroundImage = 'url(/icons/heron-round.webp)'; })();
   const run = step => { cancelAnimationFrame(raf); let t = performance.now(); const go = n => { const d = Math.min(50, n - t); t = n; if (!b.isConnected) return; if (step(d)) raf = requestAnimationFrame(go); show(); }; raf = requestAnimationFrame(go); };
   const to = (z, ms) => { const s = a; let t = 0; run(d => { t += d; const q = Math.min(1, t / ms), e = .25 * q + .75 * (.5 - .5 * Math.cos(Math.PI * q)); a = s + (z - s) * e; if (q === 1) a = mod(z, N); return q < 1; }); };
   const spin = () => ready().then(() => to((Math.floor(a / N) + 1) * N, 1900)).catch(() => {});
