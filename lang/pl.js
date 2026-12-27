@@ -818,4 +818,5 @@ window.BPE_L={"Купить":"Kup",
 "Почему цапля":"Dlaczego czapla",
 "Цапля подолгу стоит неподвижно и бьёт один раз, когда уверена. Хороший трейдер поступает так же.":"Czapla długo stoi nieruchomo i uderza raz, kiedy jest pewna. Dobry trader robi tak samo.",
 "На обороте медали Погоня. Поверните её мышью или пальцем.":"Na odwrocie medalu jest Pogoń. Obróć go myszą albo palcem.",
-"Повернуть медаль":"Obróć medal"};
+"Повернуть медаль":"Obróć medal",
+"Создано":"Stworzone przez"};

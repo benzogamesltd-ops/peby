@@ -818,4 +818,5 @@ window.BPE_L={"Купить":"Kaufen",
 "Почему цапля":"Warum ein Reiher",
 "Цапля подолгу стоит неподвижно и бьёт один раз, когда уверена. Хороший трейдер поступает так же.":"Ein Reiher steht lange still und stößt nur einmal zu, wenn er sich sicher ist. Ein guter Trader macht es genauso.",
 "На обороте медали Погоня. Поверните её мышью или пальцем.":"Auf der Rückseite der Medaille ist die Pahonia. Dreh sie mit der Maus oder dem Finger.",
-"Повернуть медаль":"Medaille drehen"};
+"Повернуть медаль":"Medaille drehen",
+"Создано":"Erstellt von"};

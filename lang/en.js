@@ -818,4 +818,5 @@ window.BPE_L={"Купить":"Buy",
 "Почему цапля":"Why a heron",
 "Цапля подолгу стоит неподвижно и бьёт один раз, когда уверена. Хороший трейдер поступает так же.":"A heron stands still for a long time and strikes once, when it is sure. A good trader does the same.",
 "На обороте медали Погоня. Поверните её мышью или пальцем.":"On the back of the medal is the Pahonia. Turn it with your mouse or finger.",
-"Повернуть медаль":"Turn the medal"};
+"Повернуть медаль":"Turn the medal",
+"Создано":"Created by"};
